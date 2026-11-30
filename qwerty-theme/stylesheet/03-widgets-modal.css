@@ -2,6 +2,7 @@
   border: unset;
   border-radius: calc(var(--border-radius) * 1.5);
   padding: calc(var(--border-radius) * 1.8);
+  background-color: var(--body-background);
 }
 
 /* A dialog's title starts at the padding's edge, as its buttons end at the bottom one.

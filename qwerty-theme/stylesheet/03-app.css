@@ -56,11 +56,11 @@
 	}
 
 	&:hover {
-		background-color: var(--input-background);
+		background-color: var(--body-background);
 		color: inherit;
 	}
 
-	&.selected {
+	&.selected, [aria-selected="true"] {
 		background-color: var(--body-background);
 		color: var(--text-color-primary);
 		font-weight: 500;
@@ -192,7 +192,7 @@ i {min-width:calc(1.5 * var(--rhythm))px;}
 [role="tablist"] > [role="tab"]:focus-visible:not([disabled]) {
 	padding: 12px 16px;
 	border: unset;
-	background-color: var(--input-background);
+	background-color: var(--gray00);
 	color:var(--gray100);
 }
 
@@ -202,14 +202,14 @@ i {min-width:calc(1.5 * var(--rhythm))px;}
 	cursor:default;
 }
 
-[role="tablist"].pills > [role="tab"][aria-selected="true"],
-[role="tablist"].pills > [role="tab"][aria-selected="true"]:hover,
-[role="tablist"].pills > [role="tab"].selected,
-[role="tablist"].pills > [role="tab"].selected:hover,
-[role="tablist"] > [role="tab"][aria-selected="true"],
-[role="tablist"] > [role="tab"][aria-selected="true"]:hover,
-[role="tablist"] > [role="tab"].selected,
-[role="tablist"] > [role="tab"].selected:hover {
+[role="tablist"].pills > [role="tab"][aria-selected="true"]:not([disabled]),
+[role="tablist"].pills > [role="tab"][aria-selected="true"]:not([disabled]):hover,
+[role="tablist"].pills > [role="tab"].selected:not([disabled]), 
+[role="tablist"].pills > [role="tab"].selected:not([disabled]):hover,
+[role="tablist"] > [role="tab"][aria-selected="true"]:not([disabled]),
+[role="tablist"] > [role="tab"][aria-selected="true"]:not([disabled]):hover,
+[role="tablist"] > [role="tab"].selected:not([disabled]), 
+[role="tablist"] > [role="tab"].selected:not([disabled]):hover {
 	padding: 12px 16px;
 	border: none;
 	background-color: var(--gray00);
