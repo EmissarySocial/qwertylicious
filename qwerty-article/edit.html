@@ -1,8 +1,8 @@
 <div class="page framed wide editor-none h-entry">
-	<article id="article-editor" class="card padding-none flex-column margin-bottom">
+	<article id="article-editor" class="card border padding-none flex-column">
 
 		<!-- The selected pencil, top right, returns to the Article, as Cancel did (its pair is in view.html) -->
-		<a class="button primary edit-circle corner-pencil turboclick" href="/{{.StreamID}}" hx-push-url="unset" hx-replace-url="true" aria-pressed="true" aria-label="Done Editing">{{icon "pencil-fill"}}</a>
+		<a class="button edit-circle corner-pencil turboclick" href="/{{.StreamID}}" hx-push-url="unset" hx-replace-url="true" aria-pressed="true" aria-label="Done Editing">{{icon "pencil-fill"}}</a>
 		<div class="pos-relative">
 			{{- template "edit-banner" . -}}
 		</div>
@@ -20,7 +20,7 @@
 			{{- end -}}
 		</div>
 
-		<div class="pos-relative padding-horizontal padding-bottom reading-column">
+		<div class="pos-relative padding-bottom reading-column">
 			{{- template "head-collection" . -}}
 
 			<!-- The title, spaced as on the public view (head-summary.html) -->

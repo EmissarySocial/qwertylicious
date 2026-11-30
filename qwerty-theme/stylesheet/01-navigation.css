@@ -3,8 +3,8 @@ nav {
 	justify-content: flex-start;
 	position: relative;
 	padding: unset;
-	background-color: var(--body-background);
 	overflow: visible;
+	background-color: var(--body-background);
 }
 
 #nav-menu-panel, #secondary-menu-panel {
@@ -79,7 +79,7 @@ nav {
 		border: none;
 	}
 
-	&:hover, &.selected, &:focus {
+	&:hover, &.selected, &:focus, [aria-selected="true"] {
 		background-color: var(--page-background);
 		color: var(--text-color-primary);
 	}
@@ -98,7 +98,7 @@ nav {
 		}
 	}
 
-	&.selected {
+	&.selected, [aria-selected="true"] {
 		font-weight: 500;
 
 		&:hover {

@@ -15,7 +15,7 @@
 .qwerty-gallery-item {
 	aspect-ratio: 1 / 1;
 	overflow: hidden;
-	background-color: var(--gray10);
+	background-color: var(--page-background);
 	cursor: pointer;
 
 	img {

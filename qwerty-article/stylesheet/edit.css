@@ -53,3 +53,6 @@ align-items: center;
 	}
 }
 
+#article-banner {
+  background-color: var(--page-background);
+}

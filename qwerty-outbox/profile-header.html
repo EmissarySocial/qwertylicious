@@ -51,7 +51,7 @@
 		</div>
 		<div class="width-100%">
 			<h1 id="profile-name" class="text-2xl bold margin-none align-left">{{.DisplayName}}</h1>
-			<div class="margin-vertical sm:margin-none align-left">
+			<div class="sm:margin-none align-left">
 				<div id="profile-username" class="text-gray margin-right-sm nowrap" script="install Clipboard">
 					<span class="clipboard-text" hidden>@{{.Username}}@{{.Hostname}}</span>
 					<span class="clickable clipboard-copy-button">
@@ -103,8 +103,7 @@
 		<div>
 
 			<div class="nowrap" script="on load trigger storage on window">
-				<!-- The buttons stack on a phone, where two side by side would run past the card, and align to the top, under which Follow may name its account -->
-				<div class="flex-row flex-wrap md:flex-justify-end flex-align-start margin-none">
+				<div class="pos-absolute flex-row md:flex-justify-end flex-align-start margin-none" style="top: 16px; right: 16px;">
 					{{- if $isMyself -}}
 
 						<!-- Both open the publish modal: green until the profile is public, then gray, to unpublish -->

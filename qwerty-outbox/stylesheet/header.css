@@ -17,7 +17,7 @@
 	place-items: center;
 	align-content: center;
 	aspect-ratio: 3/1;
-	background-color: var(--gray20);
+	background-color: var(--page-background);
 	color: var(--text-color-secondary);
 
 	&.highlight {
@@ -29,7 +29,7 @@
 #profile-icon {
  	aspect-ratio: 1/1;
  	border-radius: calc(var(--border-radius) * 0.8);
-  background-color: var(--gray20);
+  background-color: var(--page-background);
  }
 
  button {

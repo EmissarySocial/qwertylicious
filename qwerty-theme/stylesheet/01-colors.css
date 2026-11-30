@@ -4,7 +4,7 @@
 	--page-border: var(--gray20);
 
 	--input-border: var(--gray30);
-	--input-background: var(--gray03);
+	--input-background: var(--gray15);
 	--input-color: var(--gray60);
 
 	--input-border-invalid: var(--red40);
@@ -16,7 +16,7 @@
 	--focus-color:var(--link-color);
 
 	--button-color: var(--gray100);
-	--button-background: var(--gray05);
+	--button-background: var(--gray15);
 	--button-background-hover: color-mix(in srgb, var(--gray10), black 4%);
 
 	--button-action-color: var(--gray00);
@@ -260,10 +260,11 @@
 
 	/* Only the tokens whose dark value differs from light; the dark grays flip the rest (see AGENTS.md) */
 	:root {
+		--page-background: var(--gray10);
+
 		--link-color: var(--blue80);
 
 		--button-primary-background: var(--blue60);
-
 		--button-secondary-background: var(--gray01);
 		--button-secondary-background-hover: color-mix(in srgb, var(---button-primary-background), black 4%);
 	}

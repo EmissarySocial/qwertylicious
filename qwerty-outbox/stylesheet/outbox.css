@@ -7,6 +7,9 @@
 .cols-2,
 .cols-1 {
 	--gap: calc(var(--rhythm) * 2);
+	max-width: 640px;
+	margin-left: auto;
+	margin-right: auto;
 }
 
 .cols-2-6,
@@ -14,6 +17,19 @@
 .cols-2-4,
 .cols-2-3 {
 	--gap: calc(var(--rhythm) * 2);
+	max-width: 640px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+#profile-tabs {
+	width: 100%;
+
+	& > *:not(.qwerty-gallery) {
+		max-width: 640px;
+		margin-left: auto;
+		margin-right: auto;
+	}
 }
 
 /* The profile's tab row, in both copies (outbox.html's loading copy and list.html), centered on the page.
@@ -21,8 +37,11 @@
    that margin, so the row carries the margin instead. */
 
 .profile-tabs-row {
-	justify-content: center;
-	margin-bottom: calc(var(--rhythm) * 3);
+	max-width: 640px;
+	margin-left: auto;
+	margin-right: auto;
+	justify-content: space-between;
+	margin-bottom: calc(var(--rhythm) * 2);
 }
 
 .profile-tabs-row [role="tablist"] {
@@ -33,5 +52,6 @@
    window below that, where .framed would otherwise jump from full width to 720px at 1024px. */
 #outbox-page {
 	max-width: 1024px;
+	align-items: center;
 }
 

@@ -53,7 +53,7 @@
 	white-space: nowrap;
 	overflow-x: auto;
 
-	a {
+	a:not(.dropdown-item) {
 		padding: 12px 16px;
 		border-radius: calc(var(--border-radius) * 4);
 
@@ -61,7 +61,7 @@
 			background-color: var(--input-background);
 		}
 
-		&.selected {
+		&.selected, &.bold, [aria-selected="true"] {
 			background-color: var(--gray00);
 		}
 
@@ -152,11 +152,11 @@
 	text-align: left;
 	word-wrap: normal;
 
-	&:hover, &.selected {
+	&:hover, &.selected, [aria-selected="true"] {
 		background-color: var(--page-background);
 	}
 
-	&.selected {
+	&.selected, [aria-selected="true"] {
 		color: var(--text-color);
 	}
 }
