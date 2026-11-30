@@ -145,7 +145,7 @@ nav {
 }
 
 /* Desktop navigation styling */ 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 641px) {
 	nav {
 		min-height: 100dvh;
 		min-width: 0;
