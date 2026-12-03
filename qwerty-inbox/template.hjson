@@ -527,13 +527,6 @@
 			]
 		}
 
-		responses-replies-recursive:{
-			roles:["self"]
-			steps:[
-				{do:"view-html"}
-			]
-		}
-
 		reply:{
 			roles:["self"]
 			steps:[

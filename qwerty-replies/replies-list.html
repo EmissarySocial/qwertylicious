@@ -1,5 +1,5 @@
 <!-- replies-list: one page of replies, oldest first, with a "revealed" sentinel that loads the next page.
-     RULE: read ReplyLinksAfter, never RepliesAfter (see AGENTS.md). -->
+     RULE: read ReplyLinksAfter, never the activity cache (see AGENTS.md). -->
 {{- $builder := . -}}
 {{- $pageSize := 20 -}}
 {{- $links := .ReplyLinksAfter (.QueryParam "after") $pageSize -}}
