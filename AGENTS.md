@@ -428,4 +428,6 @@ That modal draws `startupForm`, the same fields as `form` in three tabs (General
 
 `startupDefaultPages` names the start pages that "Add Default Content" sets after it creates `startupStreams`. Each must be a path on the website, and the anonymous one must be a page that `startupStreams` creates. Emissary's `tests/startup_test.go` checks all of this for every sibling package, so run `go test ./tests` in Emissary after editing these lists.
 
+Every `startupStreams` entry names `stateId:"published"` and `anonymous:"viewer"`, or its page is saved as a draft that only the owner can open, and every visitor to a new site is sent to the sign-in page (Emissary BUG-006085). An Emissary older than that fix refuses the `anonymous` key and creates no startup Streams at all, so this file must not reach `dev` before Emissary is deployed to every server.
+
 The "Create Your Author Profile" row is recorded by `settings-general-form` in [qwerty-outbox/template.hjson](qwerty-outbox/template.hjson), and only when a domain owner saves it. [content/](qwerty-theme/content/) still holds `about.md` and `join-the-team.md`, which are copies of Emissary's default theme and are deliberately not listed in `startupStreams`.
