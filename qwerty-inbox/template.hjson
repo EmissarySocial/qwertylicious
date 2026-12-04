@@ -3,7 +3,7 @@
 	templateRole: user-inbox
 	category: Special
 	model: Inbox
-	label: Qwertylicious Inbox
+	label: Qwerty
 	description: A simple inbox with a sidebar for folders and several feed layouts
 	icon: inbox
 	extends: ["base-social"]
@@ -151,21 +151,97 @@
 			]
 		}
 
+		// The private annotation editor for ?url=; actor links pass ?type=ACTOR
 		annotation: {
 			roles: ["self"]
 			steps: [
 				{do: "with-annotation", steps: [
-					{do: "as-modal", options:["xclass:large"], steps: [
+					{do: "as-modal", options:["class:{{iif .Object.IsActor `` `large`}}"], steps: [
 						{do: "view-html"}
-						{do:"edit", form: {
-							type: layout-vertical
-							children:[
-								{type:"textarea", path:"content", description:"(PRIVATE) These notes are not shared with anyone", options:{rows:12, autocomplete:"off"}}
-							]
-						}}
+						{
+							do:"edit",
+							options:[
+								"submit-label:{{iif .IsNew `Add a Note` `Update Note`}}",
+								"delete:/@me/newsfeed/annotation-delete?annotationId={{.ObjectID}}",
+								"delete-label:Delete",
+							],
+							form: {
+								type: layout-vertical
+								children:[
+									{type:"textarea", path:"content", description:"(PRIVATE) These notes are not shared with anyone", options:{rows:12, autocomplete:"off"}}
+								]
+							}
+						}
 						{do: "save"}
+						{do: "trigger-event", event:"annotationChanged", value:"{{.Object.URL}}"}
 					]}
 				]}
+			]
+		}
+
+		annotation-button: {
+			roles: ["self"]
+			steps: [
+				{do:"set-header", name:"Cache-Control", value:"no-store"}
+				{do:"view-html"}
+			]
+		}
+
+		// RULE: remove-event must share a pipeline with delete (see Emissary's user-inbox AGENTS.md)
+		annotation-delete: {
+			roles: ["self"]
+			steps: [
+				{do: "with-annotation", steps: [
+					{do: "if", condition:"{{.Object.IsDocument}}", then:[
+						{do: "delete", title:"Delete these Notes?", message:"Your private notes on this will be deleted.", submit:"Delete"}
+						{do: "trigger-event", event:"annotationChanged", value:"{{.Object.URL}}"}
+						{do: "remove-event", event:"closeModal"}
+					], else:[
+						{do: "delete", title:"Delete these Notes?", message:"Your private notes on this will be deleted.", submit:"Delete"}
+						{do: "trigger-event", event:"annotationChanged", value:"{{.Object.URL}}"}
+					]}
+				]}
+				// RULE: only a document note's Delete link carries ?url=, and only it redraws the browse modal
+				{do: "if", condition:"{{ne `` (.QueryParam `url`)}}", then:[
+					{do: "view-html", method:"post", file:"browse-annotation-modal"}
+				]}
+			]
+		}
+
+		// RULE: the note form posts to itself, not the modal, then redraws the modal (see Emissary's user-inbox AGENTS.md)
+		annotation-editor: {
+			roles: ["self"]
+			steps: [
+				{do: "set-query-param", type:"DOCUMENT"}
+				{do: "with-annotation", steps: [
+					{do:"edit", options:["endpoint:/@me/newsfeed/annotation-editor?url={{.QueryParam `url` | urlquery}}", "delete:/@me/newsfeed/annotation-delete?annotationId={{.ObjectID}}&url={{.QueryParam `url` | urlquery}}", "delete-label:Delete", "submit-label:{{if .IsNew}}Add a Note{{else}}Update Note{{end}}"], form: {
+						type: layout-vertical
+						children:[
+							{type:"textarea", path:"content", options:{rows:6, autocomplete:"off", focus:true}}
+						]
+					}}
+					{do: "save"}
+					{do: "trigger-event", event:"annotationChanged", value:"{{.Object.URL}}"}
+				]}
+				// RULE: the Inbox redraws the modal, never the Annotation's builder
+				{do: "view-html", method:"post", file:"browse-annotation-modal"}
+			]
+		}
+
+		// The Notes page, with the sidebar's Notes item selected; ?type=actor|document narrows the list
+		annotations: {
+			roles: ["self"]
+			steps: [
+				{do:"set-query-param", section:"ANNOTATIONS"}
+				{do:"view-html"}
+			]
+		}
+
+		annotations-list: {
+			roles: ["self"]
+			steps: [
+				{do:"set-header", name:"Cache-Control", value:"no-store"}
+				{do:"view-html"}
 			]
 		}
 
@@ -194,6 +270,17 @@
 			steps: [
 				{do:"set-header", name:"Cache-Control", value:"no-store"}
 				{do: "view-html"}
+			]
+		}
+
+		// The Notes tab of the browse modal: the post and its thread, with the note editor below
+		browse-annotation: {
+			roles: ["self"]
+			steps: [
+				{do:"as-modal", options:["class:large"], steps:[
+					{do:"set-header", name:"Cache-Control", value:"no-store"}
+					{do:"view-html"}
+				]}
 			]
 		}
 
@@ -543,9 +630,8 @@
 			]
 		}
 
-		// Standalone News Feed sidebar fragment, re-fetched on refreshSidebar
-		// (?folderId= keeps the selected folder).
-		newsfeed-menu: {
+		// News Feed sidebar fragment, re-fetched on refreshSidebar; ?folderId= keeps the selection
+		newsfeed-sidebar: {
 			roles: ["self"]
 			steps:[
 				{do:"set-header", name:"Cache-Control", value:"no-store"}
