@@ -6,10 +6,10 @@
 }
 
 
- #profile-banner img {
+#profile-banner img {
 	aspect-ratio: 3/1;
 	object-fit: cover;
- }
+}
 
 /* The owner's empty banner: a gray box the same shape as a banner, to click or drop an image on */
 #profile-banner-upload {
@@ -30,8 +30,23 @@
  	aspect-ratio: 1/1;
  	border-radius: calc(var(--border-radius) * 0.8);
   background-color: var(--page-background);
- }
+}
 
- button {
+#profile-stats, #profile-links, .profile {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--rhythm) * 1.5);
+	align-items: center;
+	color: var(--text-color-tertiary);
+
+	* {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: calc(var(--rhythm) * 0.5);
+	}
+}
+
+button {
 	border-radius: calc(var(--rhythm) * 3);
- }
+}
