@@ -170,6 +170,7 @@ i {min-width:calc(1.5 * var(--rhythm))px;}
 /* Pill Style Tabs */
 
 [role="tablist"].pills, [role="tablist"] {
+	width: min-content;
 	background-color: var(--page-background);
 	padding: calc(var(--rhythm) / 1.5);
 	border-radius: calc(var(--border-radius) * 4);
@@ -189,10 +190,12 @@ i {min-width:calc(1.5 * var(--rhythm))px;}
 [role="tablist"].pills > [role="tab"]:hover:not([disabled]),
 [role="tablist"].pills > [role="tab"]:focus-visible:not([disabled]),
 [role="tablist"] > [role="tab"]:hover:not([disabled]),
-[role="tablist"] > [role="tab"]:focus-visible:not([disabled]) {
+[role="tablist"] > [role="tab"]:focus-visible:not([disabled]),
+[role="tablist"] > .tab-label:hover:not([disabled]),
+[role="tablist"] > .tab-label:focus-visible:not([disabled]) {
 	padding: 12px 16px;
 	border: unset;
-	background-color: var(--gray00);
+	background-color: var(--button-tertiary-background-hover);
 	color:var(--gray100);
 }
 
