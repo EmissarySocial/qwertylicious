@@ -113,7 +113,7 @@
 		owner: "/@me"
 	}
 	startupStreams: [
-		{templateId:"article-editorjs", token:"home", label:"Home", rank:1}
+		{templateId:"article-editorjs", token:"home", label:"Home", rank:1, stateId:"published", anonymous:"viewer"}
 	]
 	startupGroups:[
 		{label:"Subscribers"}
