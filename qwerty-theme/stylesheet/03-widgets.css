@@ -1,0 +1,200 @@
+/* Alerts */
+
+.alert-red {
+    color: var(--text-color);
+	border-radius: calc(var(--border-radius) * 0.75);
+}
+
+.alert-blue {
+	color: var(--text-color);
+	border-radius: calc(var(--border-radius) * 0.75);
+}
+
+.alert-green {
+    color: var(--text-color);
+	border-radius: calc(var(--border-radius) * 0.75);
+}
+
+.alert-gray {
+    color: var(--text-color-secondary);
+    background-color: var(--page-background);
+	border-radius: calc(var(--border-radius) * 0.75);
+}
+
+/* Modals */
+
+#modal-window {
+  border: unset;
+  border-radius: calc(var(--border-radius) * 1.5);
+  padding: calc(var(--border-radius) * 1.8);
+  background-color: var(--body-background);
+}
+
+/* A dialog's title starts at the padding's edge, as its buttons end at the bottom one.
+   text-box trims the leading and the space above the capitals, whatever the font.
+   RULE: not an item's name (.p-name), which lines up with the corner buttons instead. */
+#modal .layout-title,
+#modal #modal-title:not(.p-name) {
+	margin-top: 0;
+	text-box: trim-start cap alphabetic;
+}
+
+/* The dark-mode backdrop is a black veil, at 70%.
+   RULE: not the global rule's --gray10, which qwerty inverts to a light gray in dark mode. */
+@media (prefers-color-scheme: dark) {
+	#modal.ready #modal-underlay {
+		background-color: rgb(0 0 0 / 70%);
+	}
+}
+
+/* Tables */
+
+/** TABLES **********************/
+
+table.table {
+	width: 100%;
+	border-bottom: solid 1px var(--input-border);
+	border-spacing: 0px;
+	margin-bottom: 30px;
+}
+
+table.table td {
+  border-top: solid 1px var(--input-border);
+}
+
+table.table tr[role=link]:hover td,
+table.table tr[role=link]:focus td,
+table.table tr[role=button]:hover td,
+table.table tr[role=button]:focus td,
+table.table tr.clickable:hover td,
+table.table tr.clickable:focus td {
+	background-color:var(--page-background);
+}
+
+/** DIV "TABLES" ****************/
+
+div.table {
+	border-bottom: unset;
+}
+
+div.table > * {
+	border-top: unset;
+}
+
+div.table > [role=link]:hover,
+div.table > [role=link]:focus, 
+div.table > [role=button]:hover,
+div.table > [role=button]:focus,
+div.table > .clickable:hover,
+div.table > .clickable:focus {
+	background-color: var(--page-background);
+}
+
+div.table > .selected {
+	background-color:var(--input-background);
+	color:var(--gray100);
+}
+
+/** EDITABLE GRIDS ***********************/
+
+table.grid {
+	width:100%;
+	background-color:var(--gray00);
+	border-top: solid 1px var(--input-border);
+	border-collapse: collapse;
+	border-spacing: 0px;
+	margin-bottom:10px;
+}
+
+tr.grid-header {
+	border-bottom: solid 1px var(--input-border);
+	font-weight:600;
+}
+
+tr.grid-row {
+	border-bottom: solid 1px var(--input-border);
+}
+
+tr.grid-row:hover {
+	background-color:var(--page-background);
+}
+
+td.grid-cell input,
+td.grid-cell select,
+td.grid-cell div {
+	background-color:rgba(0,0,0,0);
+}
+
+.grid button, 
+td.grid-controls > button {
+	background-color: rgba(0,0,0,0);
+}
+
+/* Tags */
+
+.tag {
+  background-color: var(--button-background);
+  border-radius: calc(var(--rhythm) * 2);
+	color: var(--text-color-tertiary) !important;
+
+  &:hover {
+    background-color: var(--button-background-hover);
+  }
+}
+
+/******************************************
+ * Tooltips
+ *
+ * An element with data-tooltip shows that text above itself at once, on hover and on
+ * keyboard focus, where a title attribute waits a second or more.
+ * RULE: give it an aria-label with the same text, and no title, or the browser's shows too.
+ ******************************************/
+
+[data-tooltip] {
+	position: relative;
+}
+
+/* ::after is the label and ::before its arrow, hidden until shown below */
+[data-tooltip]::after,
+[data-tooltip]::before {
+	position: absolute;
+	left: 50%;
+	z-index: 10;
+	transform: translateX(-50%);
+	pointer-events: none;
+	visibility: hidden;
+}
+
+[data-tooltip]::after {
+	content: attr(data-tooltip);
+	bottom: calc(100% + var(--rhythm));
+	padding: calc(var(--rhythm) * 0.75) calc(var(--rhythm) * 1.25);
+	border-radius: var(--rhythm);
+	background-color: var(--gray90);
+	color: var(--gray00);
+	font-size: calc(var(--rhythm) * 1.75);
+	font-weight: normal;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+/* The arrow's box straddles the gap; only its top border, the triangle, shows */
+[data-tooltip]::before {
+	content: "";
+	bottom: calc(100% + var(--rhythm) - 10px);
+	border: 5px solid transparent;
+	border-top-color: var(--gray90);
+}
+
+/* RULE: hover only where there is a pointer, or a tap leaves the label stuck on a phone */
+@media (hover: hover) {
+	[data-tooltip]:hover::after,
+	[data-tooltip]:hover::before {
+		visibility: visible;
+	}
+}
+
+[data-tooltip]:focus-visible::after,
+[data-tooltip]:focus-visible::before {
+	visibility: visible;
+}

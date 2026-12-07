@@ -48,7 +48,7 @@
 	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-/* Cool Colors */
+/* Cool colors */
 
 :root[data-theme="slate"] {
   --white: #ffffff;
@@ -271,6 +271,30 @@
 
 	/* Each dark gray flips its light gray's lightness, from #161616 up to white (see AGENTS.md) */
 	
+	/* Cool colors */ 
+	
+	:root[data-theme="slate"] {
+		--gray00: #161616;
+		--gray01: #181818;
+		--gray02: #1a1a1a;
+		--gray03: #1c1c1c;
+		--gray04: #1e1e1e;
+		--gray05: #202020;
+		--gray10: #252b38;
+		--gray15: #2e3545;
+		--gray20: #334155;
+		--gray30: #475569;
+		--gray40: #64748b;
+		--gray50: #94a3b8;
+		--gray60: #cbd5e1;
+		--gray70: #e2e8f0;
+		--gray80: #f1f5f9;
+		--gray90: #f8fafc;
+		--gray100: #ffffff;
+	}
+
+
+
 	/* Neutral colors */
 
 	:root[data-theme="gray"] {

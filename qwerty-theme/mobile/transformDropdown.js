@@ -1,47 +1,50 @@
-
 (() => {
   const MOBILE = () => window.innerWidth < 768;
+  const MIN_ITEMS = 6;
 
   function backButton() {
     const button = document.querySelector('a:has(.bi-chevron-left:not(.button))');
-    if (!button) return;
-    button.classList.add('button', 'icon');
+    button?.classList.add('button', 'icon');
   }
 
-  function transformDropdown(source, itemSelector) {
+  function transformDropdown(source, itemSelector, minItems = MIN_ITEMS) {
     if (!source) return;
 
     const parent = source.parentElement;
     const existing = parent.querySelector(':scope > .dropdown[data-auto]');
+    const all = [...source.querySelectorAll(itemSelector)];
 
-    if (!MOBILE()) {
-      if (existing) existing.remove();
-      source.style.display = '';
-      return;
-    }
-    if (existing) return;
-
-    const all = Array.from(source.querySelectorAll(itemSelector));
-
-    const extracted = [];
-    for (const el of all) {
-      if (el.querySelector('.bi-chevron-left') || el.textContent.trim().startsWith('←')) {
-        el.classList.add('button', 'icon');
-        el.innerHTML = '<i class="bi bi-chevron-left"></i>';
-        parent.insertBefore(el, source);
-        extracted.push(el);
-      }
-    }
+    // Pull out back-links and turn them into icon buttons
+    const extracted = all.filter(el => {
+      const isBack = el.querySelector('.bi-chevron-left') || el.textContent.trim().startsWith('←');
+      if (!isBack) return false;
+      el.classList.add('button', 'icon');
+      el.innerHTML = '<i class="bi bi-chevron-left"></i>';
+      parent.insertBefore(el, source);
+      return true;
+    });
 
     const items = all.filter(el => !extracted.includes(el));
+    const shouldTransform = MOBILE() || items.length >= minItems;
+
+    // Bail out: restore original state
+    if (!shouldTransform) {
+      existing?.remove();
+      source.style.display = '';
+      extracted.forEach(el => source.appendChild(el));
+      return;
+    }
+
+    if (existing) return;
 
     const active = items.find(el =>
       el.getAttribute('aria-selected') === 'true' ||
       el.classList.contains('selected') ||
       el.classList.contains('bold')
     );
+
     if (!active) {
-      for (const el of extracted) source.appendChild(el);
+      extracted.forEach(el => source.appendChild(el));
       return;
     }
 
@@ -49,12 +52,15 @@
               : parent.lastElementChild === source ? 'right'
               : 'center';
 
-    const btn = document.createElement('a');
-    btn.className = 'button';
-    btn.innerHTML = active.textContent.trim() + ' <i class="bi bi-chevron-down text-sm"></i>';
-    
-    const content = document.createElement('div');
-    content.className = 'dropdown-content ' + side;
+    const btn = Object.assign(document.createElement('a'), {
+      className: 'button',
+      innerHTML: `${active.textContent.trim()} <i class="bi bi-chevron-down text-sm"></i>`,
+    });
+
+    const content = Object.assign(document.createElement('div'), {
+      className: `dropdown-content ${side}`,
+    });
+
     for (const item of items) {
       const clone = item.cloneNode(true);
       clone.removeAttribute('id');
@@ -65,7 +71,7 @@
     }
 
     const dd = document.createElement('div');
-    dd.className = 'dropdown ' + side;
+    dd.className = `dropdown ${side}`;
     dd.dataset.auto = '';
     dd.append(btn, content);
 
