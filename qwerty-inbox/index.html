@@ -78,6 +78,13 @@
 			</div>
 		</div>
 
+		<!-- A hidden profile cannot follow people, so it is told its next step above the list -->
+		{{- if not .UserIsPublic -}}
+		<div class="card padding margin-bottom-lg">
+			{{- template "newsfeed-hidden" . -}}
+		</div>
+		{{- end -}}
+
 		<div 
 			hx-get="/@me/newsfeed/list?folderId={{$folderID}}&origin.followingId={{$followingID}}"
 			hx-trigger="revealed"
