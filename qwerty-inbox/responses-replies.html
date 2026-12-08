@@ -1,10 +1,42 @@
 {{- $url := .QueryParam "url" -}}
 {{- $document := .ActivityStream $url -}}
+{{- $metadata := $document.Metadata -}}
+{{- $repliesURL := $document.Replies.ID -}}
 
 <div id="responses" hx-target="this" hx-swap="outerHTML" hx-push-url="false" class="margin-top">
 
+	<hr class="margin-bottom-sm"/>
+
+	<div role="tablist" class="pills">
+		<span role="tab" aria-selected="true" hx-get="/@me/newsfeed/responses-replies?url={{$url | urlquery}}">
+			Replies
+			<span class="pill pill-blue">{{- $metadata.Replies }}</span>
+		</span>
+
+		<span role="tab" hx-get="/@me/newsfeed/responses-likes?url={{$url | urlquery}}">
+			Likes
+			<span class="pill">{{- $metadata.Likes }}</span>
+		</span>
+	</div>
+
 	<div id="replies" class="margin-vertical">
-		{{.View "responses-replies-list"}}
+
+		<!-- The same reply cards that the Nested view draws, read from the post's own replies collection -->
+		{{- if ne "" $repliesURL -}}
+			<div
+				hx-get="/@me/newsfeed/browse-tree-replies?url={{$repliesURL | urlquery}}"
+				hx-trigger="load"
+				hx-target="this"
+				hx-swap="outerHTML"
+				hx-push-url="false"
+				class="text-light-gray">
+
+				<span class="spin">{{icon "loading"}}</span> Searching for Replies
+			</div>
+		{{- else -}}
+			<div class="text-light-gray">No replies</div>
+		{{- end -}}
+
 	</div>
 
 </div>

@@ -12,12 +12,12 @@
 	<hr class="margin-bottom-sm"/>
 
 	<div role="tablist" class="pills">
-		<span role="tab" hx-get="/@me/newsfeed/responses-replies?url={{$url}}">
+		<span role="tab" hx-get="/@me/newsfeed/responses-replies?url={{$url | urlquery}}">
 			Replies
 			<span class="pill">{{- $metadata.Replies }}</span>
 		</span>
 
-		<span role="tab" aria-selected="true" hx-get="/@me/newsfeed/responses-likes?url={{$url}}">
+		<span role="tab" aria-selected="true" hx-get="/@me/newsfeed/responses-likes?url={{$url | urlquery}}">
 			Likes
 			<span class="pill pill-blue">{{- $metadata.Likes }}</span>
 		</span>

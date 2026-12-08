@@ -57,7 +57,7 @@
 	{{ if gt $metadata.Replies 0 }}
 		<span
 			role="button"
-			hx-get="/@me/newsfeed/message?messageId={{$message.ID}}&url={{$message.URL}}&folderId={{$folderID}}&origin.followingId={{$internalID}}"
+			hx-get="/@me/newsfeed/message?newsItemId={{$message.ID}}&url={{$message.URL | urlquery}}&folderId={{$folderID}}&origin.followingId={{$internalID}}"
 			hx-push-url="false"
 			tabIndex="0"
 			class="text-gray margin-left">{{$metadata.Replies}} {{pluralize $metadata.Replies "Reply" "Replies"}}</span>

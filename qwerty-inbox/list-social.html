@@ -26,7 +26,7 @@
 			<div class="message">
 				<hr class="noselect">
 				<div role="button" class="padding-vertical-sm"
-					hx-get="/@me/newsfeed/message?messageId={{$message.ID}}&folderId={{$folderID}}&origin.followingId={{$internalID}}&reveal=true"
+					hx-get="/@me/newsfeed/message?newsItemId={{$message.ID}}&folderId={{$folderID}}&origin.followingId={{$internalID}}&reveal=true"
 					hx-push-url="false">
 					{{- template "hidden-placeholder" $document -}}
 				</div>
