@@ -292,14 +292,6 @@
 			]
 		}
 
-		browse-document-detail: {
-			roles: ["self"]
-			steps: [
-				{do:"set-header", name:"Cache-Control", value:"no-store"}
-				{do:"view-html"}
-			]
-		}
-
 		browse-index: {
 			roles: ["self"]
 			steps: [
@@ -382,8 +374,8 @@
 							type: layout-vertical
 							label: Add a Folder
 							children: [
-								{type: "text", path: "label", label: "Name", options:{autocomplete:"off", validator:"/.validate/folder/name?folderId={{.ObjectID}}"}}
-								{type: "select", path: "icon", label: "Icon", options: {provider: "folder-icons"}}
+								{type: "text", path: "label", label: "Name", options:{autocomplete:"off", validator:"/.validate/folder/name?folderId={{.ID}}"}}
+								{type: "select-icons", path: "icon", label: "Icon", options: {provider: "navigation-icons"}}
 								{type: "select", path: "layout", label: "Layout", options: {enum: "SOCIAL,NEWSPAPER,MAGAZINE"}}
 							]}
 						}
@@ -403,8 +395,8 @@
 							type: layout-vertical
 							label: Folder Settings
 							children:[
-								{type:"text", path:"label", label:"Name", options:{autocomplete:"off", validator:"/.validate/folder/name?folderId={{.ObjectID}}"}}
-								{type:"select", path:"icon", label:"Icon", options:{provider:"folder-icons"}}
+								{type:"text", path:"label", label:"Name", options:{autocomplete:"off", validator:"/.validate/folder/name?folderId={{.ID}}"}}
+								{type:"select-icons", path:"icon", label:"Icon", options:{provider:"navigation-icons"}}
 								{type:"select", path:"layout", label:"Layout", options:{enum:"SOCIAL,NEWSPAPER,MAGAZINE"}}
 							]}
 						}
@@ -603,13 +595,6 @@
 		responses-replies:{
 			roles:["self"]
 			steps: [
-				{do:"view-html"}
-			]
-		}
-
-		responses-replies-list:{
-			roles:["self"]
-			steps:[
 				{do:"view-html"}
 			]
 		}
