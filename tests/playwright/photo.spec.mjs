@@ -196,6 +196,34 @@ test.describe("photo post", () => {
 		await idle(page)
 		await expect(status(page)).toHaveText("")
 		await expect(page.locator(".upload-multiple-tile .upload-multiple-remove")).toBeEnabled()
+
+		// The guard's message beside the Save goes once the post is within its limits (BUG-006051)
+		await expect(page.locator("#htmx-response-message")).toHaveText("")
+	})
+
+	test("Add Photos hides the plus at its maximum, and a staged photo's X brings it back", async ({ page }) => {
+		const collection = hex24()
+		await page.goto(`/gallery/${collection}`)
+		await page.locator("#add-photos").click()
+		await openModal(page)
+		await zoneLoaded(page)
+
+		// Sixteen staged photos fill the post, and the plus goes
+		await drop(page, Array.from({ length: 16 }, (_, index) => `p${index}.png`))
+		await rowCount(page, 16)
+		await expect(page.locator("#upload-multiple-photos-add")).toBeHidden()
+
+		// A staged delete answers nothing, and the plus still comes back at once (BUG-006051)
+		const ids = await tileIDs(page)
+		await clickX(page, `.upload-multiple-tile[data-value="${ids[15]}"]`)
+		await rowCount(page, 15)
+		await expect(page.locator("#upload-multiple-photos-add")).toBeVisible()
+		await expect(page.locator("#upload-multiple-photos-add")).toBeEnabled()
+
+		// A sixteenth photo fills the post again, and the plus goes again
+		await drop(page, ["q.png"])
+		await rowCount(page, 16)
+		await expect(page.locator("#upload-multiple-photos-add")).toBeHidden()
 	})
 
 	test("Add Photos takes no file while its Save is in flight, and takes one again once the Save is refused", async ({ page }) => {
@@ -344,6 +372,7 @@ test.describe("photo post", () => {
 		await clickX(page, `.upload-multiple-tile[data-value="${ids[3]}"]`)
 		await rowCount(page, 16)
 		await expect(status(page)).toHaveText("")
+		await expect(page.locator("#htmx-response-message")).toHaveText("")
 		await page.locator("#modal button[form='edit-photo-form']").click()
 		await expect(page.locator("#modal .qwerty-carousel-slide")).toHaveCount(16)
 		expect(saves).toHaveLength(1)
