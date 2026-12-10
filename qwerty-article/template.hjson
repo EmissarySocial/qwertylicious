@@ -56,7 +56,8 @@
 		create:{
 			roles: ["author"]
 			steps: [
-				{do:"set-data", values:{"name":"New Article Title", "data.showSummary":"true", "content.format":"EDITORJS", "content.raw":"{\"time\":0,\"blocks\":[{\"type\":\"paragraph\",\"data\":{\"text\":\"Enter your article text here...\"}}],\"version\":\"2.31.5\"}"}}
+				// RULE: the body starts as one empty paragraph, which shows the editor's placeholder and saves as nothing (see AGENTS.md)
+				{do:"set-data", values:{"name":"New Article Title", "data.showSummary":"true", "content.format":"EDITORJS", "content.raw":"{\"blocks\":[{\"type\":\"paragraph\",\"data\":{\"text\":\"\"}}]}"}}
 				{do:"save"}
 				{do:"forward-to", url: "/{{.StreamID}}/edit"}
 			]

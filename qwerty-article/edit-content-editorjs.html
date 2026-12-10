@@ -5,10 +5,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/paragraph@latest" script="on load startArticleEditor()"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/header@latest" script="on load startArticleEditor()"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/list@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/link@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/embed@latest" script="on load startArticleEditor()"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/image@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/attaches@latest" script="on load startArticleEditor()"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/code@latest" script="on load startArticleEditor()"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/quote@latest" script="on load startArticleEditor()"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/table@latest" script="on load startArticleEditor()"></script>
@@ -20,7 +17,7 @@
 		// Wait for the holder and every bundle, and start only once per page
 		var holder = document.getElementById("content-editor")
 		if (!holder || holder.dataset.started) return
-		var bundles = ["EditorJS", "Paragraph", "Header", "LinkTool", "ImageTool", "Embed", "AttachesTool", "EditorjsList", "Quote", "CodeTool", "ColorPicker"]
+		var bundles = ["EditorJS", "Paragraph", "Header", "ImageTool", "EditorjsList", "Quote", "CodeTool", "ColorPicker"]
 		if (!bundles.every(function(name) { return window[name] !== undefined })) return
 		holder.dataset.started = "true"
 
@@ -36,6 +33,8 @@
 
 		window.editor = new EditorJS({
 			holder: "content-editor",
+			// The hint on an empty first block, which is never saved as text
+			placeholder: "Enter your article text here...",
 			data: raw ? JSON.parse(raw) : undefined,
 			tools: {
 				paragraph: {
@@ -51,10 +50,6 @@
 						defaultLevel: 2,
 					},
 				},
-				linkTool: {
-					class: LinkTool,
-					config: {}
-				},
 				image: {
 					class: ImageTool,
 					config: {
@@ -62,17 +57,6 @@
 							byFile: '/{{.StreamID}}/upload-image',
 							byUrl: '/{{.StreamID}}/upload-image',
 						}
-					}
-				},
-				embed: {
-					class: Embed,
-					config: {
-					}
-				},
-				attaches: {
-					class: AttachesTool,
-					config: {
-						endpoint: 'http://localhost:8008/uploadFile'
 					}
 				},
 				list: {
