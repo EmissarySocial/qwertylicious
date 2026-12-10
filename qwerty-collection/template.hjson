@@ -141,6 +141,14 @@
 			]
 		}
 
+		// The next 60 episodes of a Podcast, loaded as the visitor scrolls (podcast-more.html)
+		podcast-page: {
+			roles: ["author", "viewer"]
+			steps: [
+				{do:"view-html", file:"items-podcast-page"}
+			]
+		}
+
 		// The Notes collection holds no items, so its feed is the profile's (§1.7)
 		feed: {
 			roles: ["author", "viewer"]

@@ -1,0 +1,15 @@
+<!-- podcast-more is the sentinel row after a full page of 60 episodes, called as (array $collectionID $episodes $isAscending $canEdit); see AGENTS.md. -->
+{{- $collectionID := index . 0 -}}
+{{- $episodes := index . 1 -}}
+{{- $isAscending := index . 2 -}}
+{{- $canEdit := index . 3 -}}
+{{- if $episodes.IsLength 60 -}}
+	<tr class="qwerty-podcast-more"
+		hx-get="/{{$collectionID}}/podcast-page?rank={{if $isAscending}}GT{{else}}LT{{end}}:{{$episodes.Last.Rank}}"
+		hx-trigger="intersect once"
+		hx-target="this"
+		hx-swap="outerHTML"
+		hx-push-url="false">
+		<td colspan="{{if $canEdit}}4{{else}}3{{end}}"></td>
+	</tr>
+{{- end -}}

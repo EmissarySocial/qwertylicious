@@ -1,0 +1,37 @@
+<!-- podcast-episodes is one page of a Podcast's episode rows, called as (array $collection $episodes $canEdit) by items-podcast.html and items-podcast-page.html. -->
+{{- $collection := index . 0 -}}
+{{- $episodes := index . 1 -}}
+{{- $canEdit := index . 2 -}}
+{{- range $episodes -}}
+	{{- $hasAudio := index .Data "attachmentId" -}}
+	<tr class="qwerty-podcast-episode" data-episode-url="/{{.StreamID}}/audio?format=mp3" data-episode-row>
+		<td class="qwerty-podcast-icon">
+			{{- if $hasAudio -}}
+				<button class="qwerty-podcast-play turboclick" aria-label="Play {{.Label}}"
+					data-podcast-play="/{{.StreamID}}/audio?format=mp3"
+					data-track-name="{{.Label}}"
+					data-track-artist="{{$collection.AttributedTo.Name}}"
+					data-track-album="{{$collection.Label}}"
+					data-track-image="{{if ne `` .IconURL}}{{.IconURL}}{{else}}{{$collection.AttributedTo.IconURL}}{{end}}"
+					hx-get="/{{.Token}}/modal"
+					hx-push-url="false">
+					<span class="playing-hide">{{icon "play-fill"}}</span>
+					<span class="playing-show">{{icon "volume-up-fill"}}</span>
+				</button>
+			{{- else -}}
+				<span class="qwerty-podcast-play text-light-gray" aria-hidden="true">{{icon "mic"}}</span>
+			{{- end -}}
+		</td>
+		<td class="qwerty-podcast-name"><a href="/{{.Token}}" hx-get="/{{.Token}}/modal" hx-push-url="false" class="bold text-nocolor turboclick">{{.Label}}</a></td>
+		<!-- .text-gray is an opacity, so it goes on the text; on the cell it would fade the row's hover color too -->
+		<td class="qwerty-podcast-date text-sm"><span class="text-gray">
+			{{- .PublishDate | shortDate -}}
+			{{- if not $hasAudio }}<span class="hide sm:inline"> &middot; No audio</span>{{ end -}}
+		</span></td>
+		{{- if $canEdit -}}
+			<td class="qwerty-podcast-edit">
+				<button class="edit-circle turboclick" hx-get="/{{.Token}}/edit" aria-label="Edit {{.Label}}" title="Edit">{{icon "pencil"}}</button>
+			</td>
+		{{- end -}}
+	</tr>
+{{- end -}}

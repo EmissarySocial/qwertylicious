@@ -404,7 +404,7 @@ async function photoRoute(request, response, path, query) {
 	}
 
 	if ((match = path.match(new RegExp(`^/gallery/(${hex})$`)))) {
-		htmlResponse(response, page(read(join(here, "fixtures/gallery.html")).replaceAll("${COLLECTION}", match[1])))
+		htmlResponse(response, page(read(join(here, "fixtures/gallery.html")).replaceAll("${COLLECTION}", match[1]) + profileStaleListener()))
 		return true
 	}
 
@@ -538,9 +538,9 @@ function heading(file, tag) {
 	return match[0]
 }
 
-// dateCell is the list's date cell from qwerty-collection/items-podcast.html, with the date filled in
+// dateCell is the list's date cell from qwerty-collection/podcast-episodes.html, with the date filled in
 function dateCell() {
-	const source = stripComments(read(join(qwerty, "qwerty-collection/items-podcast.html")))
+	const source = stripComments(read(join(qwerty, "qwerty-collection/podcast-episodes.html")))
 	const cell = source.match(/<td class="qwerty-podcast-date[\s\S]*?<\/td>/)[0]
 	return cell.replace(/\{\{-? ?\.PublishDate[^}]*\}\}/, "Oct 9, 2025").replace(/\{\{[^}]*\}\}[^<]*<span[^>]*>[^<]*<\/span>\{\{[^}]*\}\}/, "")
 }
@@ -668,11 +668,18 @@ function profileTab() {
 	return profileTabLink("Articles", "articles", "author", true)
 }
 
-// profileFrame is qwerty-outbox/outbox.html's element around #profile-tabs, with the script that keeps <main>'s scroll across a swap, if it still has one
+// profileFrame is qwerty-outbox/outbox.html's element around #profile-tabs, found by its script that keeps <main>'s
+// scroll across a swap; a frame without that script is a bare <div>, so the profile spec fails instead of the server
 function profileFrame(tab) {
 	const source = stripComments(read(join(qwerty, "qwerty-outbox/outbox.html")))
-	const open = source.match(/<div class="margin-top"(?: script="[^"]*")?>/)[0]
-	return `${open}${tab}</div>`
+	const frame = source.match(/<div class="[^"]*" script="on htmx:beforeSwap [^"]*">/)
+	return `${frame ? frame[0] : "<div>"}${tab}</div>`
+}
+
+// profileStaleListener is qwerty-outbox/outbox.html's owner-only element that fires refreshPage once a modal closes after an editor opened
+function profileStaleListener() {
+	const source = stripComments(read(join(qwerty, "qwerty-outbox/outbox.html")))
+	return source.match(/<div hidden script="on profileStale [^"]*"><\/div>/)[0]
 }
 
 // sortForm is qwerty-common/layout.html's sortable branch up to its cards: the form's opening tag, and anything it loads first

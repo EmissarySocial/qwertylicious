@@ -1,0 +1,10 @@
+<!-- items-podcast-page is the next page of a Podcast's episodes, for podcast-more.html's sentinel row (?rank=LT:, or ?rank=GT: when ascending). -->
+{{- $isAscending := eq (.DataString "sortDirection") "asc" -}}
+{{- $query := (.Children.Where "templateId" "qwerty-episode").ByRank -}}
+{{- if not $isAscending -}}
+	{{- $query = $query.Reverse -}}
+{{- end -}}
+{{- $episodes := $query.Top60.Slice -}}
+{{- $canEdit := .UserCan "add" -}}
+{{- template "podcast-episodes" (array . $episodes $canEdit) -}}
+{{- template "podcast-more" (array .StreamID $episodes $isAscending $canEdit) -}}

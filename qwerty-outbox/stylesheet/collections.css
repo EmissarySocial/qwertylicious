@@ -485,6 +485,11 @@
 	tr:first-child td {
 		border-top: none;
 	}
+
+	/* The next-page sentinel keeps a cell's height, so it has a box to scroll into view, but draws no rule */
+	tr.qwerty-podcast-more td {
+		border-top: none;
+	}
 }
 
 /* The play button, the date, and Edit take only the width they need, and the name takes the rest */
