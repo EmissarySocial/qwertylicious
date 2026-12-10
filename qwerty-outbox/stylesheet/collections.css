@@ -232,7 +232,7 @@
 	background-color: var(--page-background);
 
 	/* RULE: room at the right for the corner's pencil and X (.corner-pencil), which paint over this bar */
-	padding-right: calc(var(--rhythm) * 11);
+	padding-right: calc(var(--rhythm) * 15);
 }
 
 .qwerty-entry-neighbor {
