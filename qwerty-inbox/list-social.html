@@ -26,7 +26,7 @@
 			<div class="message">
 				<hr class="noselect">
 				<div role="button" class="padding-vertical-sm"
-					hx-get="/@me/newsfeed/message?messageId={{$message.ID}}&folderId={{$folderID}}&origin.followingId={{$internalID}}&reveal=true"
+					hx-get="/@me/newsfeed/message?newsItemId={{$message.ID}}&folderId={{$folderID}}&origin.followingId={{$internalID}}&reveal=true"
 					hx-push-url="false">
 					{{- template "hidden-placeholder" $document -}}
 				</div>
@@ -157,7 +157,11 @@
 {{- else -}}
 
 	{{- if eq "" (.QueryParam "remote") -}}
+		{{- if .UserIsPublic -}}
 		<p class="text-gray">This inbox is empty. When you <span hx-get="/@me/settings/following-search?folderId={{$folderID}}" class="nowrap link">follow someone</span> then their posts will show up here.</p>
+		{{- else -}}
+		<p class="text-gray">This inbox is empty.</p>
+		{{- end -}}
 	{{- end -}}
 
 	<div></div>

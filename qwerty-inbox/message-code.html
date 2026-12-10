@@ -1,0 +1,30 @@
+{{- $url := .QueryParam "url" -}}
+{{- $newsItemID := .QueryParam "newsItemId" -}}
+{{- $folderID := .QueryParam "folderId" -}}
+{{- $followingID := .QueryParam "origin.followingId" -}}
+{{- $document := .ActivityStream $url -}}
+
+<div id="modal-header">
+
+	<div class="flex-row text-xs">
+
+		<div class="flex-grow-1">
+			<span class="button-group">
+				<button hx-get="/@me/newsfeed/message?newsItemId={{$newsItemID}}&url={{$url | urlquery}}&folderId={{$folderID}}&origin.followingId={{$followingID}}">&laquo; Back</button>
+			</span>
+		</div>
+
+		<div>
+			<span class="button-group">
+				<button script="on click send closeModal">Close</button>
+			</span>
+		</div>
+
+	</div>
+
+</div>
+
+<div id="modal-body" class="padding-top">
+	<h3>{{$url}}</h3>
+	<pre><code class="text-sm">{{ $document | jsonIndent }}</code></pre>
+</div>

@@ -415,6 +415,12 @@ The profile card's Follow (`profile-header.html`) and a product-less Subscribe m
 - **The card draws Emissary's `follow-button`:** the modal until CamperJS finds a saved account that can follow, then one-click follow with a "⁂" account manager beside it.
 - **Restyle by naming a view, never by defining an action.** A `follow-heading.html` or `follow-styles.html` in `qwerty-outbox` replaces Emissary's for every Qwerty profile.
 
+## The inbox's `message` modal reads `newsItemId`, and the actions inside it read `messageId`
+
+**A link that opens `qwerty-inbox`'s `message` modal sends `newsItemId`, and a link to an action that runs `with-message` (mute, unmute, mark as read) sends `messageId`.** Both carry the same NewsItem's ID. Emissary's `.Message` reads only `newsItemId` and returns a blank record for any other name, so Prev, Next, mark-as-read, and the Code button's Back fail with nothing on the page to say why.
+
+`with-message` reads its ID from the request, and `.View` runs a view inside the modal's own request, so the Mute button loads with a request of its own that carries `messageId`. Emissary retired its copy of this modal in BUG-331, so `qwerty-inbox` is the only caller of `Inbox.Message`, and the method must stay in Emissary.
+
 ## The theme's startup tasks depend on Emissary's own actions
 
 [theme.hjson](qwerty-theme/theme.hjson) lists `startupTasks`, the rows of the first-run checklist at `/startup`. Each row is checked off in one of two ways, and neither is checked when this package loads:
