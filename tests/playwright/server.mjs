@@ -828,11 +828,13 @@ function page(body) {
 	return read(join(here, "fixtures/shell.html")).replace("${HTMX_CONFIG}", meta ? meta[0] : "").replace("${BODY}", body)
 }
 
-// visualEditor renders an EditorJS editor template for a new Article, whose content.raw is empty
+// visualEditor renders an EditorJS editor template for a new Article, whose content.raw is empty, inside <main>, .page,
+// and .reading-column, as page.html and qwerty-article/edit.html draw it; without them the editor shrinks to no width
 function visualEditor(file) {
-	return stripComments(read(file))
+	const editor = stripComments(read(file))
 		.replaceAll("{{.ContentRaw}}", "")
 		.replaceAll("{{.StreamID}}", "6ad24ab9c00dfca0c02cd460")
+	return `<main><div class="page"><div class="padding reading-column">${editor}</div></div></main>`
 }
 
 const routes = {
@@ -857,7 +859,8 @@ const routes = {
 	"/upload": () => ["text/html", page(read(join(here, "fixtures/upload.html")))],
 	"/editorjs": () => ["text/html", page(visualEditor(join(qwerty, "qwerty-article/edit-content-editorjs.html")))],
 	"/editorjs-emissary": () => ["text/html", page(visualEditor(join(templates, "stream-article-editorjs/editor.html")))],
-	"/@author": () => ["text/html", page(`<div hx-target="main" hx-swap="innerHTML"><main>${profileArticles()}</main></div>`)],
+	// The wrapper carries page.html's <body> attributes, and display: contents keeps <main> the body's flex item, or <main>'s inline-size containment collapses it to no width
+	"/@author": () => ["text/html", page(`<div hx-target="main" hx-swap="innerHTML" style="display: contents"><main>${profileArticles()}</main></div>`)],
 	"/articles/list": () => ["text/html", profileArticles()],
 	"/@photographer": () => ["text/html", page(`<main><div><div style="height: 300px">The profile's header</div>${galleryTab("")}</div></main>`)],
 	"/gallery/list": (url) => ["text/html", galleryTab(url.searchParams.get("tag") || "")],
