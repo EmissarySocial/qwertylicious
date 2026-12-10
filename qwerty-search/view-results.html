@@ -36,7 +36,7 @@
 		hx-get="/{{.StreamID}}/view-results?q={{$query | queryEscape}}&before={{$last.CreateDate}}" 
 		hx-target="this" 
 		hx-swap="afterend" 
-		hx-trigger="revealed" 
+		hx-trigger="intersect once" 
 		hx-push-url="false">
 
 		{{- range $index, $result := $results -}}

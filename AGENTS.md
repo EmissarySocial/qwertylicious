@@ -169,6 +169,7 @@ A Podcast's tab (`items-podcast.html`) is the feed's link and a table of episode
 - **One `<audio>` element, on `<body>`.** It outlives the modals, because browsers (iOS Safari above all) start audio without a gesture only on an element that has already played. A new `<audio>` per modal breaks autoplay of the next episode.
 - **The list's play button starts the audio in its own click,** before its `hx-get` opens the modal. Play, pause, and skip carry `turboclick`, which fires on mouse-down (still a user gesture) and swallows the click that follows.
 - **A click anywhere on a row opens its episode** by clicking the row's name link (`[data-episode-row]`).
+- **The list loads 60 episodes at a time.** `podcast-more.html` is a sentinel row that asks `podcast-page` for the next 60 by rank, `LT:` the last rank when newest first and `GT:` when `asc`, so its operator must follow `data.sortDirection` the way the sort does. Both pages draw their rows through `podcast-episodes.html`. Until 2026-12-09 the list stopped at 60 with no way to see the rest. The modal's neighbors and play-next come from `Siblings` on the server, so they reach episodes the list has not loaded yet.
 - **Keys:** Up or Left opens the episode above, Down or Right the one below, and Space plays or pauses unless it would press a focused control. The neighbors are hidden links computed with `Siblings`, mirrored by the `[data-episode-go]` arrows, which are disabled (not removed) at either end so the controls keep their shape.
 - **When an episode ends,** the script opens and plays the next, accepting a modal only when its `data-episode-id` is the one it asked for, and skipping episodes without audio. Closing the modal stops the audio (`closeModal`).
 - **Moving between episodes fades with plain CSS, never a view transition.** Safari leaves the underlay's `backdrop-filter` out of view-transition snapshots, so the page behind went sharp. `goTo` marks the leaving episode `data-leaving` and `<html>` `.qwerty-episode-arriving`, and `collections.css` fades in the arriving one.
@@ -222,6 +223,7 @@ A Calendar's `?view=` and `?startDate=`, and the `?tag=` of every format with ta
 - **Both copies of the bar read the same query.** A collection's `list.html` reaches the profile through `.ParentOutbox "view"` and calls `.Outbox`. Never switch it to `.Siblings`, which lists the Streams beside the current one, not the profile's collections.
 - **Partials redirect when visited directly.** A collection's `view` redirects to its tab.
 - **Reloads carry the tab.** The owner's `refreshPage` and SSE reloads copy `?tab=` from the address bar through `hx-vals`.
+- **An editor marks the profile stale, and closing the modal redraws it once.** Edit Photo saves a reorder the moment it is dropped, and its Save answers with a 303 back to the photo's modal. htmx never sees an `HX-Trigger` on a redirect, so no step in that pipeline can tell the gallery to redraw, and its tiles kept the old thumbnail, pin, and place until a reload (BUG-006054). `edit-pencil.html` fires `profileStale` on `init`, and a hidden element in `outbox.html`'s owner-only block remembers it and fires `refreshPage` on the next `closeModal`. That element sits inside the `hx-preserve` block, so its flag survives the redraw it causes. A visitor's page has no listener, so closing a modal there redraws nothing. Another item's editor gets the same behavior by firing `profileStale` from the first element its edit action draws.
 
 ## An item picks its hashtags from its collection's list
 
@@ -339,6 +341,10 @@ An edit appears only after the server reloads the package: a restart, or automat
 ## Pin the htmx and hyperscript resource paths
 
 [includes-foot.html](qwerty-theme/includes-foot.html) loads `htmx-1.9.12/htmx.min.js` and `hyperscript-0.9.93/_hyperscript.min.js`, matching Emissary's default theme. Emissary still ships unversioned `htmx/` (1.9.10) and `hyperscript/` (0.9.12) folders. Pointing at those does not 404: the old hyperscript fails on the shared behaviors, and every behavior on the page silently stops installing. On any upgrade, sweep this repo as well as Emissary's `_embed`.
+
+## A scroll sentinel uses `intersect once`, because `main` scrolls and the window does not
+
+The theme pins `body` to the viewport's height and makes `main` the scroller ([01-layout.css](qwerty-theme/stylesheet/01-layout.css)). htmx's `revealed` re-checks only on a window `scroll`, so a sentinel below the fold never fires, and a Photo Gallery stopped at its first 30 posts (BUG-006056). Every next-page sentinel (`gallery-more`, `notes-list`, `podcast-more`, `replies-list`, `view-results`) uses `hx-trigger="intersect once"`. The rule is Emissary's too; see its `_embed/templates/AGENTS.md`.
 
 ## Hyperscript has no `nil`
 

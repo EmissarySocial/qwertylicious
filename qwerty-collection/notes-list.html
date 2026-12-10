@@ -59,7 +59,7 @@
 {{- if $notes.IsLength 12 -}}
 	<div
 		hx-get="/{{$collectionID}}/notes-page?publishDate=LT:{{$notes.Last.PublishDate}}"
-		hx-trigger="revealed"
+		hx-trigger="intersect once"
 		hx-target="this"
 		hx-swap="outerHTML"
 		hx-push-url="false">

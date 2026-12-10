@@ -1,4 +1,4 @@
-<!-- replies-list: one page of replies, oldest first, with a "revealed" sentinel that loads the next page.
+<!-- replies-list: one page of replies, oldest first, with a sentinel that loads the next page as it scrolls into view.
      RULE: read ReplyLinksAfter, never the activity cache (see AGENTS.md). -->
 {{- $builder := . -}}
 {{- $pageSize := 20 -}}
@@ -12,7 +12,7 @@
 
 {{- if eq (len $links) $pageSize -}}
 	<div hx-get="/{{.StreamID}}/replies-list?after={{$after}}"
-		hx-trigger="revealed"
+		hx-trigger="intersect once"
 		hx-target="this"
 		hx-swap="outerHTML"
 		hx-push-url="false"></div>
