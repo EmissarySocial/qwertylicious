@@ -116,6 +116,9 @@
 				hx-push-url="false">
 			</div>
 
+			<!-- RULE: an editor that opens marks the profile stale, and the next closeModal redraws it once (see AGENTS.md) -->
+			<div hidden script="on profileStale from window set :stale to true end on closeModal from window if :stale set :stale to false then trigger refreshPage end end"></div>
+
 			<div hx-ext="sse" sse-connect="/@me/sse">
 				<div 
 					hx-get="/@{{.UserID}}" 

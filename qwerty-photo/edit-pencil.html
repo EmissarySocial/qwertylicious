@@ -1,5 +1,6 @@
 <!-- edit-pencil is Edit Photo's Save and X, top right; Save submits #edit-photo-form from outside it, X returns to the modal -->
-<div class="corner-pencil flex-row flex-align-start">
+<!-- RULE: opening the editor marks the profile stale, so closing the modal redraws the gallery (see AGENTS.md) -->
+<div class="corner-pencil flex-row flex-align-start" script="init trigger profileStale">
 	<button type="submit" form="edit-photo-form" class="primary" script="install SaveButton">Save</button>
 	<button type="button" class="edit-circle turboclick" hx-get="/{{.StreamID}}/modal" hx-push-url="false" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>
 </div>

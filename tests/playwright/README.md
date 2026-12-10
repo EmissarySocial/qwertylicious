@@ -31,7 +31,7 @@ npx playwright show-report        # the HTML report of the last run
 | `/calendar` | A page with one button that opens a Calendar event's modal |
 | `/{id}/modal` | An episode's, an entry's, the event's, or a photo post's modal, with the headers Emissary's `as-modal` sends |
 | `/podcast-list` | One row of a podcast's episode list |
-| `/gallery/{collectionId}` | A Photo Gallery's tab for its owner: the Add Photos button, and the posts the spec has made in that collection |
+| `/gallery/{collectionId}` | A Photo Gallery's tab for its owner: the Add Photos button, and the posts the spec has made in that collection, whose tiles reload on `refreshPage`. Below it is `qwerty-outbox/outbox.html`'s element that fires `refreshPage` when a modal closes after an editor opened |
 | `/{collectionId}/add` | Add Photos in a modal; its POST stores any file posted with it and adopts the staged photos its `photos.order` values name, in that order, keeping the first 16 and leaving the rest staged, as the `create` action's `include` does. With `?action=photos` it is the `photos` action run on the unsaved post, as Emissary's `add-stream` runs it: a GET draws a create form's zone, a POST stores the one posted file under the user and draws its tile alone, and `?attachmentId=` deletes one staged file and answers nothing |
 | `/@me/attachments/{id}` | A staged file's preview |
 | `/staged` | The files staged under the user and not yet adopted, for the photo spec |
@@ -43,9 +43,9 @@ npx playwright show-report        # the HTML report of the last run
 | `/tabs` | A two-tab form, General and Hashtags, as `layout-tabs` draws one |
 | `/upload` | The `upload` widget's fixture inside a form: seven single-file zones. Its POST answers with each field's values and the name of each file it received. `/upload/image/{width}x{height}` is an image of that size, and a POST to `/upload/delete` answers nothing |
 | `/seed`, `/posts/{id}` | A post stored from JSON, and a post's files in rank order, for the photo spec |
-| `/editorjs` | `qwerty-article/edit-content-editorjs.html` for a new Article, read from the template itself |
+| `/editorjs` | `qwerty-article/edit-content-editorjs.html` for a new Article, read from the template itself, inside `<main>`, a `.page`, and a `.reading-column`, as the edit page draws it |
 | `/editorjs-emissary` | Emissary's `stream-article-editorjs/editor.html`, the same way |
-| `/@author` | A profile with its Articles tab open in Custom order, as the author sees it: two Articles, each with its drag handle |
+| `/@author` | A profile with its Articles tab open in Custom order, as the author sees it: two Articles, each with its drag handle. `<main>` is the body's flex item, as on the real page |
 | `/articles/list` | That tab, as a tab click swaps it into `#profile-tabs` |
 | `/an-article` | The Article's page, as a fragment |
 | `/articles/sort` | Posting a new order, answered as Emissary's `sort` step does, with `HX-Reswap: none` |
@@ -79,6 +79,7 @@ The pieces a test is about come from the template files themselves:
 - the date cell, from `qwerty-collection/items-podcast.html`;
 - the tab link, from `qwerty-common/profile-tabs.html`;
 - the profile frame around `#profile-tabs`, with the script that keeps `<main>`'s scroll across a swap, from `qwerty-outbox/outbox.html`;
+- the element that redraws the profile when a modal closes after an editor opened, from `qwerty-outbox/outbox.html`;
 - the tag pill row and its All and tag pills, from `qwerty-collection/tag-pills.html`;
 - a Map tab from its map onward, including its scripts, from `qwerty-collection/items-map.html`, where an action the server does not fill in stops the server;
 - the profile's handle and its copy button, from `qwerty-outbox/profile-header.html`;
@@ -131,6 +132,12 @@ EMISSARY_DIR=../../../emissary QWERTY_DIR=/path/to/broken-copy CI=1 npx playwrig
 - **No file during the Save.** While Add Photos' Save is held in flight, the plus is disabled and a drop is refused in the status line; once the Save is refused, the plus returns, the message clears, and a drop uploads again.
 - **Edit Photo.** The row loads the saved photos; a drop uploads at once, after them, with the plus still after the row; Home on a focused tile moves it to the front and saves the order; the X deletes a saved photo after its confirm; and Save returns to the modal, whose carousel shows the photos in the new order.
 - **The last photo cannot be deleted.** Its X is disabled, and says to add another file first.
+
+`photo-gallery.spec.mjs` checks the gallery around Edit Photo:
+
+- **The tile follows a reorder.** Edit Photo opened from the tile's own pencil moves the last photo to the front. The gallery redraws once when the modal closes, whether the editor was left by its X or by Save and the modal closed by its X or Escape, and the tile then shows the new first photo (BugBoard BUG-006054). Without `profileStale`, the tile kept the old photo until a reload.
+- **No editor, no redraw.** A photo's modal opened and closed without its editor sends no second request for the tiles.
+- **Sortable on its way.** Edit Photo opened while another loader's copy of Sortable is still downloading gets its Sortable when that copy lands, without the row being redrawn. Until 2026-12-09 the row never sorted until an add or a delete redrew it.
 
 `upload.spec.mjs` drives the `upload` form widget, with Emissary's `upload-single.js` and styles served from source, and checks the following:
 
