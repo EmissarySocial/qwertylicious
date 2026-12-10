@@ -1,5 +1,5 @@
 // The Visual Editor: a pasted line break reaches the saved document (emissary-specs BUG-326), and an empty Article saves nothing.
-// Each runs in Chromium and WebKit, light and dark (playwright.config.mjs). EditorJS loads from jsdelivr.
+// Each runs in Chromium and WebKit, light and dark (playwright.config.mjs). EditorJS loads from Emissary's vendored copy.
 import { test, expect } from "@playwright/test"
 
 // The qwerty-article editor, and Emissary's stream-article-editorjs editor, which share the fix

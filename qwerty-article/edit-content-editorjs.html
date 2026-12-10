@@ -1,15 +1,15 @@
 <!-- The Visual Editor (EditorJS), for an Article whose format is EDITORJS. It defines _save(), which edit-content.html calls -->
 <article id="content-editor" data-content="{{.ContentRaw}}"></article>
 
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/paragraph@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/header@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/list@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/image@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/code@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/quote@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/table@latest" script="on load startArticleEditor()"></script>
-<script src="https://cdn.jsdelivr.net/npm/editorjs-color-picker@latest/dist/index.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/editorjs.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/paragraph-2.11.9.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/header-2.8.9.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/list-2.0.9.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/image-2.10.3.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/code-2.9.4.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/quote-2.7.6.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/table-2.4.6.umd.js" script="on load startArticleEditor()"></script>
+<script src="/.themes/global/resources/editorjs-2.31.7/color-picker-1.0.8.umd.js" script="on load startArticleEditor()"></script>
 <!-- Under hx-boost the bundles above load after this script, so each retries on load; a full page load starts it below -->
 <script>
 	window.startArticleEditor = function() {

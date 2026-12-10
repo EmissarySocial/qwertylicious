@@ -792,18 +792,29 @@ function mapTab(selected) {
 	return `<div id="profile-tabs"><div role="tablist" class="pills"><a role="tab" aria-selected="true">Map</a></div>${tagPills(selected, "map", "cartographer")}${body}</div>`
 }
 
+// resourceRoute serves a file from one of Emissary's vendored folders at its /.themes/global/resources/ path
+function resourceRoute(response, path, folder) {
+
+	const prefix = `/.themes/global/resources/${folder}/`
+	if (!path.startsWith(prefix)) {
+		return false
+	}
+
+	const file = join(templates, "theme-global/resources", folder, path.slice(prefix.length).replaceAll("..", ""))
+	const types = { css: "text/css", js: "text/javascript", png: "image/png" }
+	if (!existsSync(file)) {
+		return false
+	}
+
+	response.writeHead(200, { "Content-Type": types[file.split(".").pop()] ?? "application/octet-stream" })
+	response.end(readFileSync(file))
+	return true
+}
+
 // mapRoute serves Leaflet's stylesheet, script, and marker images from Emissary's resources, and one gray tile for every map tile
 function mapRoute(response, path) {
 
-	const leafletPath = "/.themes/global/resources/leaflet-1.9.4/"
-	if (path.startsWith(leafletPath)) {
-		const file = join(templates, "theme-global/resources/leaflet-1.9.4", path.slice(leafletPath.length).replaceAll("..", ""))
-		const types = { css: "text/css", js: "text/javascript", png: "image/png" }
-		if (!existsSync(file)) {
-			return false
-		}
-		response.writeHead(200, { "Content-Type": types[file.split(".").pop()] ?? "application/octet-stream" })
-		response.end(readFileSync(file))
+	if (resourceRoute(response, path, "leaflet-1.9.4")) {
 		return true
 	}
 
@@ -907,6 +918,11 @@ createServer(async (request, response) => {
 
 	// Leaflet and the map tiles
 	if (mapRoute(response, path)) {
+		return
+	}
+
+	// EditorJS and its tools, for both Visual Editor pages
+	if (resourceRoute(response, path, "editorjs-2.31.7")) {
 		return
 	}
 

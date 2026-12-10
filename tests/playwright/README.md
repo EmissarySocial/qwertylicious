@@ -57,13 +57,14 @@ npx playwright show-report        # the HTML report of the last run
 | `/@cartographer` | A profile with a Map tab open below a 300px header: three places in California, tagged `travel` and `food`, with no saved view. `?tag=` selects a pill |
 | `/map/list` | That tab, as a pill swaps it into `#profile-tabs` |
 | `/.themes/global/resources/leaflet-1.9.4/…` | Emissary's Leaflet stylesheet, script, and marker images |
+| `/.themes/global/resources/editorjs-2.31.7/…` | Emissary's EditorJS and its tools, for both editor pages |
 | `/.themes/qwerty-theme/maps` | `qwerty-theme/maps` |
 | `/tiles/…` | One gray square for every map tile |
 | `/handle` | A profile's handle, which copies the full `@author@example.social` |
 
 The photo routes keep their posts in memory, under the collection id the spec makes up, so tests running at once never share a post.
 
-It finds Emissary at `../emissary` beside this repo. Set `EMISSARY_DIR` to use another checkout. The two editor pages load EditorJS from jsdelivr, as the real editors do, so `editorjs.spec.mjs` needs network access.
+It finds Emissary at `../emissary` beside this repo. Set `EMISSARY_DIR` to use another checkout. The two editor pages load EditorJS from that checkout's `theme-global/resources/editorjs-2.31.7/`, as the real editors do, so `editorjs.spec.mjs` needs no network access.
 
 ## The fixtures copy rendered markup
 
