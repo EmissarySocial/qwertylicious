@@ -20,8 +20,8 @@
 			label: {type:"string", maxLength:128, required:true}
 			summary: {type:"string", format:"markdown", maxLength:2048}
 			iconUrl: {type:"string", format:"url"}
-			startDate: {type:"string", required:true}
-			endDate: {type:"string"}
+			startDate: {type:"string", required:true, valid-if:"startDate >= 0002-01-01", valid-if-message:"The Date must be in the year 0002 or later."}
+			endDate: {type:"string", valid-if:"endDate >= $startDate", valid-if-message:"The End Date cannot be before the Date."}
 			location: {type:"object", properties: {
 				name: {type:"string"}
 				formatted: {type:"string"}
