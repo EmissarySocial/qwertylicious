@@ -17,10 +17,10 @@
 		type: "object"
 		properties: {
 			token: {type:"string"}
-			label: {type:"string", maxLength:128}
+			label: {type:"string", maxLength:128, required:true}
 			summary: {type:"string", format:"markdown", maxLength:2048}
 			iconUrl: {type:"string", format:"url"}
-			startDate: {type:"string"}
+			startDate: {type:"string", required:true}
 			endDate: {type:"string"}
 			location: {type:"object", properties: {
 				name: {type:"string"}
