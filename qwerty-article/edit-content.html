@@ -12,7 +12,7 @@
 
 	def save()
 		_save()
-		go to url "/{{.StreamID}}"
+		set window.location to "/{{.StreamID}}"
 	end
 
 	def publish()

@@ -353,6 +353,10 @@ The theme pins `body` to the viewport's height and makes `main` the scroller ([0
 
 In hyperscript 0.9.93, `nil` is an undefined variable, so `:foo is nil` is always false and `:foo is not nil` always true, and an init guard written that way never runs. Use `exists` / `does not exist`, or `no`, which covers null, undefined, and empty.
 
+## Hyperscript source holds only local values
+
+The browser decodes HTML escaping before hyperscript parses a `script` attribute or inline block, so a remote or user value written there runs as code whatever its quoting. Pass it in a `data-` attribute read with `my @data-…`, and navigate with `set window.location to my @data-href`, never `go to url`, whose naked URL ends at the first space. The full rule is in Emissary's `_embed/templates/AGENTS.md`.
+
 ## `hx-swap="none"` is inherited and silently discards descendants' responses
 
 A container with `hx-swap="none"` makes every `hx-get` or `hx-boost` inside it fire, get a 200, and throw the response away, with no error anywhere. When a link does nothing, check its ancestors first. `hx-disinherit="hx-swap hx-push-url"` on the container fixes it.
