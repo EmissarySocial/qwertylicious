@@ -147,6 +147,8 @@
 
 .dropdown-content .dropdown-item, #menu-bar .dropdown-content .dropdown-item {
 	width: 100%;
+	/* RULE: no margin, so an item after a <button> skips 02-forms.css's "& + button" gap (see AGENTS.md) */
+	margin: 0;
 	padding: 12px 16px;
 	border-radius: calc(var(--border-radius) / 1.5);
 	background-color: unset;
@@ -176,6 +178,13 @@
 		&:hover, &.selected, [aria-selected="true"] {
 			background-color: var(--body-background);
 		}
+	}
+}
+
+/* A destructive item stays red, at rest and under the mouse, where the rules above make every item gray */
+.dropdown-content .dropdown-item.text-red, #menu-bar .dropdown-content .dropdown-item.text-red {
+	&, &:hover {
+		color: var(--red60);
 	}
 }
 
