@@ -1,6 +1,3 @@
-{{- $isMobile := .IsMobile -}}
-{{- $isDesktop := not $isMobile -}}
-
 {{- $folders := .FoldersWithSelection "FOLDER" -}}
 {{- $folder := $folders.Selected -}}
 {{- $folderID := $folder.FolderID.Hex -}}
@@ -48,13 +45,10 @@
 					role="button" aria-controls="secondary-menu-panel" aria-expanded="false" aria-label="Secondary menu"
 					script="on change set @aria-expanded to my.checked end on keydown[key=='Escape'] from window if my.checked set my.checked to false then set @aria-expanded to 'false' then focus me end end" />
 				<h1 class="text-xl bold margin-none flex-row flex-grow" style="align-items: center;">
-					{{- if $isMobile -}}
-						<label class="nav-menu-button icon text-xs" for="secondary-menu-toggle">
-							<span class="icon nav-menu-open" aria-hidden="true">{{icon "back"}}</span>
-						</label>
-					{{- else -}}
-						{{iconFilled $folder.Icon}} 
-					{{- end }}
+					<label class="nav-menu-button icon text-xs mobile-show" for="secondary-menu-toggle">
+						<span class="icon nav-menu-open" aria-hidden="true">{{icon "back"}}</span>
+					</label>
+					<span class="mobile-hide">{{iconFilled $folder.Icon}}</span>
 					{{$folder.Label}}
 				</h1>
 
@@ -66,12 +60,12 @@
 			{{- end -}}
 
 			{{- $selectedFolder := ne $folderID nilObjectID.Hex -}}
-			<div class="{{if $isDesktop}}text-sm{{end}} flex-row">
+			<div class="text-sm flex-row">
 				{{- if $selectedFolder -}}
 					{{- if $filter.IsZero -}}
 						<button hx-get="/@me/newsfeed/filter?folderId={{$folderID}}" class="icon button turboclick">{{icon "filter"}}</button>
 					{{- else -}}
-						<button hx-get="/@me/newsfeed/filter?folderId={{$folderID}}&followingId={{$followingID}}" class="selected ellipsis turboclick" style="max-width:160px;">{{icon "filter"}}{{- if $isDesktop }} {{$filter.Label}}{{end}}</button>
+						<button hx-get="/@me/newsfeed/filter?folderId={{$folderID}}&followingId={{$followingID}}" class="selected ellipsis turboclick" style="max-width:160px;">{{icon "filter"}}<span class="mobile-hide"> {{$filter.Label}}</span></button>
 					{{- end -}}
 					<button hx-get="/@me/newsfeed/folder-edit?folderId={{$folderID}}" class="icon button turboclick">{{icon "settings"}}</button>
 				{{- end -}}

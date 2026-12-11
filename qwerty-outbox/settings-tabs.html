@@ -16,9 +16,7 @@
 {{- end -}}
 <div id="menu-bar">
 	<div class="left tabs">
-		{{ if not .IsDesktop }}
-			<a class="turboclick" href="/@me/settings/mobile" hx-boost="true">{{icon "back"}}</a>
-		{{ end }}
+		<a class="turboclick mobile-show" href="/@me/settings/mobile" hx-boost="true" aria-label="Settings Menu">{{icon "back"}}</a>
 		<a href="#" hx-get="/@me/settings-general" hx-target="#profile-settings" hx-push-url="false" class="turboclick tab {{if eq $tab `general`}}selected{{end}}">General</a>
 		<a href="#" hx-get="/@me/settings-images" hx-target="#profile-settings" hx-push-url="false" class="turboclick tab {{if eq $tab `images`}}selected{{end}}">Images</a>
 		<a href="#" hx-get="/@me/settings-links" hx-target="#profile-settings" hx-push-url="false" class="turboclick tab {{if eq $tab `links`}}selected{{end}}">Links</a>
@@ -26,9 +24,8 @@
 		<a href="#" hx-get="/@me/settings-stylesheet" hx-target="#profile-settings" hx-push-url="false" class="turboclick tab {{if eq $tab `stylesheet`}}selected{{end}}">Stylesheet</a>
 	</div>
 	<div class="right">
-		<a href="https://emissary.dev/user-profile" target="_blank" rel="noopener noreferrer" class="{{if .IsMobile}}icon {{end}}button secondary">
-			{{icon "help"}}
-			{{ if .IsDesktop }} Help {{ end }}
+		<a href="https://emissary.dev/user-profile" target="_blank" rel="noopener noreferrer" class="button secondary" aria-label="Help">
+			{{icon "help"}}<span class="mobile-hide"> Help</span>
 		</a>
 	</div>
 </div>

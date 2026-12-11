@@ -1,6 +1,4 @@
 <!-- The Notes page: the User's private notes, newest first, filtered by ?type=actor|document. -->
-{{- $isMobile := .IsMobile -}}
-{{- $isDesktop := not $isMobile -}}
 {{- $type := .QueryParam "type" -}}
 {{- $isActors := eq $type "actor" -}}
 {{- $isDocuments := eq $type "document" -}}
@@ -11,21 +9,18 @@
 	<link rel="stylesheet" href="/.templates/qwerty-inbox/stylesheet">
 
 	<!-- Sidebar Content -->
-	{{- if $isDesktop -}}
-		{{- template "newsfeed-sidebar" . -}}
-	{{- end -}}
+	{{- template "newsfeed-sidebar" . -}}
 
 	<!-- Main App Content -->
 	<div class="app-content padding-top">
 
-		<h1 class="text-xl margin-top-none margin-none flex-row">
-			{{- if $isMobile -}}
-				<a class="button tertiary icon" href="/@me/newsfeed/mobile">{{icon "back"}}</a>
-			{{- else -}}
-				{{iconFilled "bookmark"}}
-			{{- end }}
-			Notes
-		</h1>
+		<div class="flex-row flex-align-center">
+			<a class="turboclick mobile-show margin-right-sm" href="/@me/newsfeed/mobile" aria-label="Newsfeed Menu">{{icon "back"}}</a>
+			<h1 class="text-xl margin-top-none margin-none flex-row">
+				<span class="mobile-hide">{{iconFilled "bookmark"}}</span>
+				Notes
+			</h1>
+		</div>
 
 		<div role="tablist" class="pills margin-bottom-lg">
 			<a role="tab" href="/@me/newsfeed/annotations" class="turboclick" aria-selected="{{$isAll}}">All</a>
