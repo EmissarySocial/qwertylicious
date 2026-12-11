@@ -9,7 +9,6 @@
 	extends: ["base-social", "base-intent", "qwerty-common", "base-outbox"]
     containedBy: []
     tagPaths: ["statusMessage"]
-	tagUrl:"/search?q="
 	
 	bundles: {
 		stylesheet: {

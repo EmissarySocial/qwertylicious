@@ -85,7 +85,11 @@
 				{{- if .Tags -}}
 					<div id="profile-tags" class="margin-top-xs align-left">
 						{{- range .Tags -}}
-							<a href="/people?q=%23{{.Name}}" role="link" class="tag turboclick">#{{.Name}}</a>
+							{{- if .Href -}}
+								<a href="{{.Href}}" role="link" class="tag turboclick">#{{.Name}}</a>
+							{{- else -}}
+								<span class="tag">#{{.Name}}</span>
+							{{- end -}}
 						{{- end -}}
 					</div>
 				{{- end -}}
