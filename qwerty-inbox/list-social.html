@@ -15,6 +15,7 @@
 	{{- end -}}
 
 	{{- $inboxBuilder := . -}}
+	
 	{{- range $index, $message := $inbox -}}
 
 		{{- $document := $inboxBuilder.ActivityStream $message.URL -}}
@@ -23,8 +24,7 @@
 
 			{{- /* D2 placeholder: this message is hidden by the viewer's rules. Selecting it opens
 			       the message view with ?reveal=true (the one click-to-reveal mechanism). */ -}}
-			<div class="message">
-				<hr class="noselect">
+			<div class="card border message">
 				<div role="button" class="padding-vertical-sm"
 					hx-get="/@me/newsfeed/message?newsItemId={{$message.ID}}&folderId={{$folderID}}&origin.followingId={{$internalID}}&reveal=true"
 					hx-push-url="false">
@@ -39,10 +39,8 @@
 
 			<div 
 				id="item_{{$message.ID}}" 
-				class="message"
+				class="card border message"
 				script="install blockselect()">
-				
-				<hr class="noselect">
 				
 				<div script="install listItem(messageId:'{{$message.ID}}')">
 

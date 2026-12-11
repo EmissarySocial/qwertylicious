@@ -3,14 +3,11 @@
 {{- $isAnnotations := eq .Section "ANNOTATIONS" -}}
 {{- $allFolders := and (not $isAnnotations) $selectedID.IsZero -}}
 
-<!-- RULE: each link spells out hx-target, hx-swap and hx-push-url (see AGENTS.md). -->
-
-<!-- New Folder: a menu row like the folders above it, colored as a link. -->
-<div role="button" tabIndex="0" hx-get="/@me/newsfeed/folder-add" class="turboclick nav-item action">
-	<span style="view-transition-name:app-sidebar-add-folder-icon;">{{icon "add"}}</span>
-	<span style="view-transition-name:app-sidebar-add-folder-label">New Folder</span>
+<div role="button" hx-get="/@me/settings/following-search" class="nav-item action turboclick{{if not .UserIsPublic}} text-light-gray{{end}}" aria-disabled="{{if .UserIsPublic}}false{{else}}true{{end}}">
+	{{icon "add"}} Follow Someone
 </div>
 
+<!-- RULE: each link spells out hx-target, hx-swap and hx-push-url (see AGENTS.md). -->
 <a href="/@me/newsfeed/feed" hx-boost="true" hx-target="main" hx-swap="innerHTML transition:true show:none" hx-push-url="true" class="turboclick nav-item ellipsis hover-trigger folder{{if $allFolders}} selected{{end}}">
 	<span>
 		{{- if $allFolders -}}
@@ -33,37 +30,42 @@
 	<span>Notes</span>
 </a>
 
-<br>
+<hr class="margin-vertical-md">
 
-<form class="sortable" hx-post="/@me/newsfeed/folder-sort" hx-push-url="false" hx-trigger="end" hx-swap="none">
-
-	{{- range .Folders -}}
-		{{- $folderID := .FolderID.Hex -}}
-		<a href="/@me/newsfeed/folder?folderId={{$folderID}}" hx-boost="true" hx-target="main" hx-swap="innerHTML transition:true show:none" hx-push-url="true" class="turboclick nav-item ellipsis hover-trigger folder {{if eq $selectedID .FolderID}}selected{{end}}">
-			<div class="left">
-				<span>
-					{{- if eq $selectedID .FolderID -}}
-						{{- iconFilled .Icon -}}
-					{{- else -}}
-						{{- icon .Icon -}}
-					{{- end }}
+<div>
+	<form class="sortable" hx-post="/@me/newsfeed/folder-sort" hx-push-url="false" hx-trigger="end" hx-swap="none">
+		{{- range .Folders -}}
+			{{- $folderID := .FolderID.Hex -}}
+			<a href="/@me/newsfeed/folder?folderId={{$folderID}}" hx-boost="true" hx-target="main" hx-swap="innerHTML transition:true show:none" hx-push-url="true" class="turboclick nav-item ellipsis hover-trigger folder {{if eq $selectedID .FolderID}}selected{{end}}">
+				<div class="left">
+					<span>
+						{{- if eq $selectedID .FolderID -}}
+							{{- iconFilled .Icon -}}
+						{{- else -}}
+							{{- icon .Icon -}}
+						{{- end }}
+					</span>
+					<span>{{.Label}}</span>
+				</div>
+				<span class="folder-handle">
+					{{- if ne 0 .UnreadCount -}}
+						<span id="folder-unread-{{$folderID}}"
+						class="text-sm text-light-gray hover-hide">&#9679;</span>
+					{{- end -}}
+					<span class="hover-show">
+						{{icon "drag-handle"}}
+					</span>
 				</span>
-				<span>{{.Label}}</span>
-			</div>
-			<span class="folder-handle">
-				{{- if ne 0 .UnreadCount -}}
-					<span id="folder-unread-{{$folderID}}"
-					class="text-sm text-light-gray hover-hide">&#9679;</span>
-				{{- end -}}
-				<span class="hover-show">
-					{{icon "drag-handle"}}
-				</span>
-			</span>
-			<input type="hidden" name="keys" value="{{$folderID}}">
-		</a>
-	{{- end -}}
-
-</form>
+				<input type="hidden" name="keys" value="{{$folderID}}">
+			</a>
+		{{- end -}}
+		<!-- New Folder: a menu row like the folders above it, colored as a link. -->
+		<div role="button" tabIndex="0" hx-get="/@me/newsfeed/folder-add" class="turboclick nav-item">
+			<span style="view-transition-name:app-sidebar-add-folder-icon;">{{icon "add"}}</span>
+			<span style="view-transition-name:app-sidebar-add-folder-label">New Folder</span>
+		</div>
+	</form>
+</div>
 
 <script>
 	// Sortable init must survive sidebar re-renders: this fragment is re-swapped by htmx on

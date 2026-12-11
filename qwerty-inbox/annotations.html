@@ -18,19 +18,21 @@
 	<!-- Main App Content -->
 	<div class="app-content padding-top">
 
-		<h1 class="text-xl margin-top-none margin-none flex-row">
-			{{- if $isMobile -}}
-				<a class="button tertiary icon" href="/@me/newsfeed/mobile">{{icon "back"}}</a>
-			{{- else -}}
-				{{iconFilled "bookmark"}}
-			{{- end }}
-			Notes
-		</h1>
+		<div class="flex-row">
+			<h1 class="text-xl margin-top-none margin-none flex-row flex-grow">
+				{{- if $isMobile -}}
+					<a class="button tertiary icon" href="/@me/newsfeed/mobile">{{icon "back"}}</a>
+				{{- else -}}
+					{{iconFilled "bookmark"}}
+				{{- end }}
+				Notes
+			</h1>
 
-		<div role="tablist" class="pills margin-bottom-lg">
-			<a role="tab" href="/@me/newsfeed/annotations" class="turboclick" aria-selected="{{$isAll}}">All</a>
-			<a role="tab" href="/@me/newsfeed/annotations?type=actor" class="turboclick" aria-selected="{{$isActors}}">{{icon "person"}} Actors</a>
-			<a role="tab" href="/@me/newsfeed/annotations?type=document" class="turboclick" aria-selected="{{$isDocuments}}">{{icon "file"}} Posts</a>
+			<div role="tablist" class="pills margin-bottom-lg">
+				<a role="tab" href="/@me/newsfeed/annotations" class="turboclick" aria-selected="{{$isAll}}">All</a>
+				<a role="tab" href="/@me/newsfeed/annotations?type=actor" class="turboclick" aria-selected="{{$isActors}}">{{icon "person"}} Actors</a>
+				<a role="tab" href="/@me/newsfeed/annotations?type=document" class="turboclick" aria-selected="{{$isDocuments}}">{{icon "file"}} Posts</a>
+			</div>
 		</div>
 
 		<div
