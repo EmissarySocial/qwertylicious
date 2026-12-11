@@ -23,7 +23,7 @@
 			<span class="icon nav-menu-open" aria-hidden="true">{{icon "menu"}}</span>
 			<span class="icon nav-menu-close" aria-hidden="true">{{icon "cancel"}}</span>
 		</label>
-		<label class="title">
+		<label class="clickable title" for="nav-menu-toggle">
 			{{- if .IsAction "settings-images" -}}Images{{- else if .IsAction "settings-links" -}}Links{{- else if .IsAction "settings-collections" -}}Collections{{- else if .IsAction "settings-general" -}}General {{- else -}}{{.PageTitle}}{{- end }}
 		</label>
 	</div>
@@ -46,10 +46,15 @@
 					<span class="icon selected-show">{{icon "user-fill"}}</span>
 					<span class="label">Profile</span>
 				</a>
-				<a href="/@me/newsfeed" id="nav-inbox" class="nav-item turboclick" aria-label="Feed">
+				<!-- RULE: a section with a menu page has a phone-only copy that opens that menu, with no id for SelectNav -->
+				<a href="/@me/newsfeed" id="nav-inbox" class="nav-item turboclick mobile-hide" aria-label="Newsfeed">
 					<span class="icon selected-hide">{{icon "inbox"}}</span>
 					<span class="icon selected-show">{{icon "inbox-fill"}}</span>
-					<span class="label">Feed</span>
+					<span class="label">Newsfeed</span>
+				</a>
+				<a href="/@me/newsfeed/mobile" class="nav-item turboclick mobile-show" aria-label="Newsfeed">
+					<span class="icon">{{icon "inbox"}}</span>
+					<span class="label">Newsfeed</span>
 				</a>
 				<a href="/@me/conversations" id="nav-conversations" class="nav-item turboclick" aria-label="Conversations">
 					<span class="icon selected-hide">{{icon "chat"}}</span>
@@ -57,15 +62,23 @@
 					<span class="label">Conversations</span>
 				</a>
 				<!-- The unread badge, refreshed by the listener at the foot of this <nav> -->
-				<a href="/@me/notifications/replies" id="nav-notifications" class="nav-item turboclick" aria-label="Notifications">
+				<a href="/@me/notifications/replies" id="nav-notifications" class="nav-item turboclick mobile-hide" aria-label="Notifications">
 					<span class="icon selected-hide">{{icon "bell"}}</span>
 					<span class="icon selected-show">{{icon "bell-fill"}}</span>
 					<span class="label">Notifications</span>
 					<span id="nav-notifications-badge" class="nav-badge text-red text-sm {{if not .HasUnreadNotifications}}hide{{end}}">&#9679;</span>
 				</a>
-				<a href="/@me/settings" id="nav-settings" class="nav-item turboclick" aria-label="Settings">
+				<a href="/@me/notifications/mobile" class="nav-item turboclick mobile-show" aria-label="Notifications">
+					<span class="icon">{{icon "bell"}}</span>
+					<span class="label">Notifications</span>
+				</a>
+				<a href="/@me/settings" id="nav-settings" class="nav-item turboclick mobile-hide" aria-label="Settings">
 					<span class="icon selected-hide">{{icon "settings"}}</span>
 					<span class="icon selected-show">{{icon "settings-fill"}}</span>
+					<span class="label">Settings</span>
+				</a>
+				<a href="/@me/settings/mobile" class="nav-item turboclick mobile-show" aria-label="Settings">
+					<span class="icon">{{icon "settings"}}</span>
 					<span class="label">Settings</span>
 				</a>
 			{{- else if .IsIdentity -}}
@@ -84,9 +97,13 @@
 		<div class="bottom">
 			{{- if .IsAuthenticated -}}
 				{{- if .IsOwner -}}
-					<a href="/admin/domain" id="nav-admin" class="nav-item turboclick" aria-label="Server Admin">
+					<a href="/admin/domain" id="nav-admin" class="nav-item turboclick mobile-hide" aria-label="Server">
 						<span class="icon selected-hide">{{icon "database"}}</span>
 						<span class="icon selected-show">{{icon "database-fill"}}</span>
+						<span class="label">Server</span>
+					</a>
+					<a href="/admin/domain/mobile" class="nav-item turboclick mobile-show" aria-label="Server">
+						<span class="icon">{{icon "database"}}</span>
 						<span class="label">Server</span>
 					</a>
 				{{- end -}}

@@ -189,6 +189,18 @@ nav {
 		}
 	}
 
+	/* A section's menu page (.page:has(.top), such as /@me/settings/mobile) takes the sheet's row size */
+	.page:has(.top) .menu-item {
+		gap: calc(var(--rhythm) * 1.5);
+		padding: calc(var(--rhythm) * 2);
+		font-size: calc(var(--rhythm) * 2);
+	}
+
+	/* The Newsfeed menu's folders sit in a <form>, so the row after it needs the gap set between rows */
+	.page:has(.top) .sortable + .menu-item {
+		margin-top: var(--rhythm);
+	}
+
 	.action.top.right {
 		top: calc(var(--rhythm) - 2px);
 		right: var(--rhythm);
