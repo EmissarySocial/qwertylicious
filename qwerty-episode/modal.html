@@ -40,7 +40,7 @@
 			{{- end -}}
 			<!-- id="modal-title" from the start, or the modal script adds it after the first paint and the title jumps in size -->
 			<h2 id="modal-title" class="p-name margin-none">{{.Label}}</h2>
-			<div class="text-sm text-gray"><time class="dt-published">{{.PublishDate | longDate}}</time></div>
+			<div class="text-sm text-gray"><time class="dt-published">{{.PublishDate | longDate}}</time>{{if .EditDate}} &middot; Edited <time class="dt-updated" datetime="{{.EditDate | isoDate}}">{{.EditDate | longDate}}</time>{{end}}</div>
 		</div>
 	</div>
 

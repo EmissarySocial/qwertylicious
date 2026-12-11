@@ -23,7 +23,7 @@
 			</div>
 			<div class="text-gray margin-bottom-lg">
 				<a href="{{.AttributedTo.ProfileURL}}" hx-boost="true" class="p-author text-nocolor turboclick">{{.AttributedTo.Name}}</a>
-				&middot; <time class="dt-published">{{.PublishDate | longDate}}</time>
+				&middot; <time class="dt-published">{{.PublishDate | longDate}}</time>{{if .EditDate}} &middot; Edited <time class="dt-updated" datetime="{{.EditDate | isoDate}}">{{.EditDate | longDate}}</time>{{end}}
 			</div>
 
 			{{- if $hasAudio -}}

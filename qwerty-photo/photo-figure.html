@@ -116,7 +116,7 @@
 				<div class="p-name">
 					<a class="turboclick" href="{{$builder.AttributedTo.ProfileURL}}" hx-boost="true">{{$builder.AttributedTo.Name}}</a>
 				</div>
-				<div class="text-sm">{{$builder.PublishDate | longDate}}</div>
+				<div class="text-sm">{{$builder.PublishDate | longDate}}{{if $builder.EditDate}} &middot; Edited <time class="dt-updated" datetime="{{$builder.EditDate | isoDate}}">{{$builder.EditDate | longDate}}</time>{{end}}</div>
 			</div>
 			<!-- Across from the byline, Follow for everyone but the author, worded as the profile's follow-button -->
 			{{- if not $builder.IsAuthor -}}

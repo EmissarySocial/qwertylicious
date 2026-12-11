@@ -7,7 +7,7 @@
 		<div class="p-name">
 			<a class="turboclick" href="{{.AttributedTo.ProfileURL}}" hx-boost="true">{{.AttributedTo.Name}}</a>
 		</div>
-		<div class="text-sm">{{.PublishDate | longDate}}</div>
+		<div class="text-sm">{{.PublishDate | longDate}}{{if .EditDate}} &middot; Edited <time class="dt-updated" datetime="{{.EditDate | isoDate}}">{{.EditDate | longDate}}</time>{{end}}</div>
 	</div>
 	{{- if not .IsAuthor -}}
 		<!-- Follow opens the author's Follow modal, or follows in one click once CamperJS finds a saved account that can -->
