@@ -22,7 +22,7 @@
 	flex-grow: 0;
 	flex-shrink: 0;
 	box-sizing: border-box;
-	background-color:var(--page-background);
+	background-color:var(--panel-background);
 	border-right: solid 1px var(--page-border);
 	color: var(--gray80);
 	view-transition-name: app-sidebar;
@@ -62,7 +62,7 @@
 
 	&.selected, [aria-selected="true"] {
 		background-color: var(--body-background);
-		color: var(--text-color-primary);
+		color: var(--text-color);
 		font-weight: 500;
 	}
 
@@ -123,25 +123,38 @@
 /* Sections */
 
 .app-content {
+	padding: calc(var(--rhythm) * 2);
 	position: relative;
 	view-transition-name: app-content;
 
 	> * {
 		width: 100%;
 	}
+
+	.content {
+		max-width: 640px;
+		margin-left: auto;
+		margin-right: auto;
+	}
 }
 
 .card, .qwerty-note {
 	border: unset;
 	border-radius: var(--border-radius);
-	background-color: var(--page-background);
+	background-color: var(--panel-background);
 	box-shadow: unset;
 	overflow: clip;
+
+	&.selected {
+		background-color: inherit;
+		border: solid 1px var(--input-border);
+	}
 
 	&.border {
 		background-color: var(--gray00);
 		border-radius: calc(var(--rhythm) * 2);
 		border: 1px solid var(--page-border);
+		box-shadow: var(--shadow-sm);
 	}
 
 	+ .qwerty-note {
@@ -152,6 +165,13 @@
 .app #profile-settings, .app .app-content {
 	display: flex;
 	flex-direction: column;
+
+	> * {
+		width: 100%;
+		max-width: 640px;
+		margin-left: auto !important;
+		margin-right: auto !important;
+	}
 }
 
 /* Buttons */
@@ -170,8 +190,9 @@ i {min-width:calc(1.5 * var(--rhythm))px;}
 /* Pill Style Tabs */
 
 [role="tablist"].pills, [role="tablist"] {
-	width: min-content;
-	background-color: var(--page-background);
+	flex-grow: 0 !important;
+	width: min-content !important;
+	background-color: var(--panel-background);
 	padding: calc(var(--rhythm) / 1.5);
 	border-radius: calc(var(--border-radius) * 4);
 	border: unset;
@@ -183,8 +204,12 @@ i {min-width:calc(1.5 * var(--rhythm))px;}
 	padding: 12px 16px;
 	color: var(--text-color-tertiary);
 	background-color: unset;
+	box-shadow: var(--shadow-sm);
 	border-radius: calc(var(--border-radius) * 4); 
 	border: unset;
+	max-width: 16ch;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 [role="tablist"].pills > [role="tab"]:hover:not([disabled]),

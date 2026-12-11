@@ -7,6 +7,7 @@
 .cols-2,
 .cols-1 {
 	--gap: calc(var(--rhythm) * 2);
+	width: 100%;
 	max-width: 640px;
 	margin-left: auto;
 	margin-right: auto;
@@ -17,6 +18,7 @@
 .cols-2-4,
 .cols-2-3 {
 	--gap: calc(var(--rhythm) * 2);
+	width: 100%;
 	max-width: 640px;
 	margin-left: auto;
 	margin-right: auto;

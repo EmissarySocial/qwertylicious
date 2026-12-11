@@ -19,6 +19,11 @@ nav {
 	}
 }
 
+main .page:not(#app-sidebar) {
+	width: 100%;
+	max-width: 640px;
+}
+
 .page:has(.top):has(.bottom) {
 	display: flex;
 	flex-direction: column;
@@ -80,8 +85,8 @@ nav {
 	}
 
 	&:hover, &.selected, &:focus, [aria-selected="true"] {
-		background-color: var(--page-background);
-		color: var(--text-color-primary);
+		background-color: var(--button-background);
+		color: var(--text-color);
 	}
 
 	&.action {
@@ -106,7 +111,7 @@ nav {
 		}
 
 		.icon i {
-			color: var(--text-color-primary);
+			color: var(--text-color);
 		}
 	}
 
@@ -133,15 +138,6 @@ nav {
 		gap: var(--rhythm);
 	}
 
-}
-
-.action.top.right {
-	top: 0;
-	right: 0;
-
-	> * {
-		margin: unset;
-	}
 }
 
 /* Desktop navigation styling */ 
@@ -190,7 +186,7 @@ nav {
 	}
 
 	.action.top.right {
-		top: calc(var(--rhythm) - 2px);
+		top: calc(var(--rhythm) / 2.5);
 		right: var(--rhythm);
 	}
 
@@ -271,8 +267,8 @@ nav {
 	#nav-menu-panel, #secondary-menu-panel {
 		position: absolute;
 		top: 0;
-		left: 0;
-		width: 0;
+		left: -100%;
+		width: 100%;
 		height: calc(100vh - calc(var(--rhythm) * 5.5));
 		display: flex;
 		flex-direction: column;
@@ -282,7 +278,7 @@ nav {
 
 		/* RULE: visibility, not display. `display` cannot transition, and @starting-style animates
 		   the entry only, so the sheet would fade in and then vanish on exit (see theme-minimal/AGENTS.md). */
-		transition: width var(--motion-base) var(--motion-ease);
+		transition: left var(--motion-base) var(--motion-ease);
 
 		/* Clears the control, which is fixed over this sheet's own top-right corner */
 		margin-top: calc(var(--rhythm) * 5.5);
@@ -297,11 +293,11 @@ nav {
 	}
 
 	.nav-menu-toggle:checked ~ #nav-menu-panel, .secondary-menu-toggle:checked ~ #secondary-menu-panel {
-		width: 100%;
+		left: 0;
 
 		/* Same durations, but the visibility delay drops to zero: the sheet has to be visible at
 		   the start of the fade-in and stay visible until the end of the fade-out. */
-		transition: width var(--motion-base) var(--motion-ease);
+		transition: left var(--motion-base) var(--motion-ease);
 	}
 
 	/* RULE: zero the delay as well as the duration. The global reduced-motion switch overrides
