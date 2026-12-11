@@ -11,8 +11,7 @@
 {{- $isPublic := .IsPublic -}}
 
 
-<div id="profile-card" class="pos-relative">
-
+<div id="profile-card">
 	<!-- Banner Image; an owner without one gets a box to click or drop an image on, as on an Article's banner -->
 	{{- if and $isMyself (not $hasBannerImage) -}}
 		<div class="hide sm:show">
@@ -52,7 +51,7 @@
 		<div class="width-100%">
 			<h1 id="profile-name" class="text-2xl bold margin-none align-left" style="line-height: 120%">{{.DisplayName}}</h1>
 			<div class="sm:margin-none align-left">
-				<div id="profile-username" class="text-md text secondary margin-bottom-sm margin-right-sm nowrap" script="install Clipboard">
+				<div id="profile-username" class="text-md text secondary margin-bottom-xs margin-right-sm nowrap" script="install Clipboard">
 					<span class="clipboard-text" hidden>@{{.Username}}@{{.Hostname}}</span>
 					<span class="clickable clipboard-copy-button">
 						<span>@{{.Username}}</span>
@@ -64,28 +63,30 @@
 				</div>
 
 				<!-- Follower counts and hashtags -->
-				<div id="profile-stats" class="text-sm margin-top-xs margin-bottom-sm align-left">
+				<div id="profile-stats" class="text-sm margin-bottom-sm align-left">
 					<div><b class="text primary">{{.FollowerCount}}</b> <span>{{pluralize .FollowerCount "follower" "followers"}}</span></div>
 					<div><b class="text primary">{{.FollowingCount}}</b> <span>following</span></div>
 				</div>
 
-				<div class="profile flex-row text-sm margin-bottom-sm">
+				<!-- Location and links -->
+				<div class="flex-row flex-row text-sm margin-bottom-sm">
 					{{- if ne "" .Location }}
-						<span id="profile-location"><span class="text secondary">{{icon "geo-alt-fill"}}</span>{{.Location}}</span>
+						<span id="profile-location" class="chip"><span class="text secondary">{{icon "geo-alt-fill"}}</span>{{.Location}}</span>
 					{{- end -}}
 					{{- if .Links.NotEmpty -}}
 						<span id="profile-links">
 							{{- range  $index, $link := .Links }}
-								<a href="{{$link.ProfileURL}}" rel="me" target="_blank"><span class="icon">{{icon "link"}}</span><span class="label">{{$link.Name}}</span></a>
+								<a class="chip" href="{{$link.ProfileURL}}" rel="me" target="_blank"><span class="icon">{{icon "link"}}</span><span class="label">{{$link.Name}}</span></a>
 							{{- end -}}
 						</span>
 					{{- end -}}
 				</div>
 
+				<!-- Tags -->
 				{{- if .Tags -}}
-					<div id="profile-tags" class="margin-top-xs align-left">
+					<div id="profile-tags" class="flex-row align-left">
 						{{- range .Tags -}}
-							<a href="/people?q=%23{{.Name}}" role="link" class="tag turboclick">#{{.Name}}</a>
+							<a href="/people?q=%23{{.Name}}" role="link" class="tag secondary turboclick">#{{.Name}}</a>
 						{{- end -}}
 					</div>
 				{{- end -}}
