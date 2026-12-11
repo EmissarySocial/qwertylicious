@@ -1,10 +1,11 @@
 :root {
 	--body-background: var(--gray01);
-	--page-background: var(--gray15);
+	--page-background: var(--gray10);
+	--panel-background: var(--gray15);
 	--page-border: var(--gray20);
 
 	--input-border: var(--gray30);
-	--input-background: var(--gray15);
+	--input-background: var(--gray00);
 	--input-color: var(--gray60);
 
 	--input-border-invalid: var(--red40);
@@ -30,7 +31,7 @@
 
 	--button-secondary-color: var(--gray100);
 	--button-secondary-background: var(--gray15);
-	--button-secondary-background-hover: color-mix(in srgb, var(---button-secondary-background), black 4%);
+	--button-secondary-background-hover: color-mix(in srgb, var(--button-secondary-background), black 4%);
 
 	--button-tertiary-color: var(--gray100);
 	--button-tertiary-background: unset;
@@ -43,9 +44,9 @@
 	
 	--grid-highlight-background: var(--blue20);
 
-	--shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-	--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+	--shadow-sm: 0 1px 3px 0 var(--panel-background);
+	--shadow-md: 0 4px 6px -1px var(--panel-background), 0 2px 4px -2px var(--panel-background);
+	--shadow-lg: 0 10px 15px -3px var(--panel-background), 0 4px 6px -4px var(--panel-background);
 }
 
 /* Cool colors */
@@ -58,7 +59,7 @@
   --gray03: #fcfcfc;
   --gray04: #fbfbfb;
   --gray05: #fafafa;
-  --gray10: #f8fafc;
+  --gray10: #f9fafc;
   --gray15: #f1f5f9;
   --gray20: #e2e8f0;
   --gray30: #cbd5e1;
@@ -260,13 +261,12 @@
 
 	/* Only the tokens whose dark value differs from light; the dark grays flip the rest (see AGENTS.md) */
 	:root {
-		--page-background: var(--gray10);
+		--panel-background: var(--gray10);
 
 		--link-color: var(--blue80);
 
 		--button-primary-background: var(--blue60);
-		--button-secondary-background: var(--gray01);
-		--button-secondary-background-hover: color-mix(in srgb, var(---button-primary-background), black 4%);
+		--button-secondary-background: var(--gray10);
 	}
 
 	/* Each dark gray flips its light gray's lightness, from #161616 up to white (see AGENTS.md) */

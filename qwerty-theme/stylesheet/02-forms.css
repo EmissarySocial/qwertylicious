@@ -12,6 +12,13 @@ button:not([role="tab"]), .button,
 	background-color: var(--button-background);
 	color: var(--button-color);
 
+	.label {
+		display: inline-block;
+		max-width: 16ch;
+		text-overflow: ellipsis;
+		overflow-x: clip;
+	}
+
 	& + button, & + .button {
 		margin-left: calc(var(--rhythm) / 2)
 	}
@@ -25,7 +32,7 @@ button:not([role="tab"]), .button,
 	}
 
 	&.icon, &.edit-circle {
-		min-height: calc(var(--rhythm) * 4.5);
+		min-height: calc(var(--rhythm) * 2);
 		align-content: center;
 		text-align: center;
 		aspect-ratio: 1/1;

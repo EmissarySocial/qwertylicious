@@ -10,7 +10,9 @@
 <!-- RULE: the skip link sits outside both layouts, which are each hidden at some width -->
 <a href="#main" class="hide-visual">Skip navigation</a>
 
-<nav class="collapsed" hx-push-url="true" hx-swap="transition:true">
+<nav class="collapsed" hx-push-url="true" hx-swap="transition:true"
+		hx-target="body"
+		hx-trigger="click from:.nav-menu-button, click from:.nav-item, change from:#nav-menu-toggle, keydown[key=='Escape'] from:window">
 	<!-- RULE: a checkbox, not <details>, and it precedes the label and the sheet.  role=button stays here, and the
 	     Escape branch sets aria-expanded itself, because setting .checked fires no change event. -->
 	<input type="checkbox" id="nav-menu-toggle" class="nav-menu-toggle hide-visual" autocomplete="off"
@@ -63,11 +65,6 @@
 					<span class="label">Notifications</span>
 					<span id="nav-notifications-badge" class="nav-badge text-red text-sm {{if not .HasUnreadNotifications}}hide{{end}}">&#9679;</span>
 				</a>
-				<a href="/@me/settings" id="nav-settings" class="nav-item turboclick" aria-label="Settings">
-					<span class="icon selected-hide">{{icon "settings"}}</span>
-					<span class="icon selected-show">{{icon "settings-fill"}}</span>
-					<span class="label">Settings</span>
-				</a>
 			{{- else if .IsIdentity -}}
 				<a href="/@guest" id="nav-settings" class="nav-item turboclick" aria-label="Profile">
 					<span class="icon selected-hide">{{icon "user"}}</span>
@@ -83,11 +80,16 @@
 		</div>
 		<div class="bottom">
 			{{- if .IsAuthenticated -}}
+				<a href="/@me/settings" id="nav-settings" class="nav-item turboclick" aria-label="Settings">
+					<span class="icon selected-hide">{{icon "settings"}}</span>
+					<span class="icon selected-show">{{icon "settings-fill"}}</span>
+					<span class="label">Settings</span>
+				</a>
 				{{- if .IsOwner -}}
 					<a href="/admin/domain" id="nav-admin" class="nav-item turboclick" aria-label="Server Admin">
 						<span class="icon selected-hide">{{icon "database"}}</span>
 						<span class="icon selected-show">{{icon "database-fill"}}</span>
-						<span class="label">Server</span>
+						<span class="label">Admin</span>
 					</a>
 				{{- end -}}
 			{{- end -}}

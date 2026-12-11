@@ -27,6 +27,7 @@ main {
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
+	position: relative;
 	overflow-y: auto;
 	overflow-x: hidden;
 	overscroll-behavior: smooth;
@@ -36,6 +37,10 @@ main:has(> .app) {
 	overflow-y: auto;
 	overflow-x: hidden;
 	overscroll-behavior: smooth;
+}
+
+main:has(#app-sidebar) {
+	overflow-y: hidden;
 }
 
 @media screen and (max-width: 640px) {
