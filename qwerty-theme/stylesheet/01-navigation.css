@@ -185,11 +185,6 @@ main .page:not(#app-sidebar) {
 		}
 	}
 
-	.action.top.right {
-		top: calc(var(--rhythm) / 2.5);
-		right: var(--rhythm);
-	}
-
 	#topbar {
 		width: 100%;
 		height: auto;
@@ -269,7 +264,7 @@ main .page:not(#app-sidebar) {
 		top: 0;
 		left: -100%;
 		width: 100%;
-		height: calc(100vh - calc(var(--rhythm) * 5.5));
+		height: 100dvh;
 		display: flex;
 		flex-direction: column;
 		z-index: 100;
@@ -279,9 +274,6 @@ main .page:not(#app-sidebar) {
 		/* RULE: visibility, not display. `display` cannot transition, and @starting-style animates
 		   the entry only, so the sheet would fade in and then vanish on exit (see theme-minimal/AGENTS.md). */
 		transition: left var(--motion-base) var(--motion-ease);
-
-		/* Clears the control, which is fixed over this sheet's own top-right corner */
-		margin-top: calc(var(--rhythm) * 5.5);
 
 		/* RULE: `contain`, not `none`, or a swipe scrolls the document behind the sheet (see theme-minimal/AGENTS.md). */
 		overflow-y: auto;

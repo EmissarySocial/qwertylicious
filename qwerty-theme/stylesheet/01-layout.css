@@ -17,8 +17,9 @@ html, body {
 body {
 	display: flex;
 	flex-direction: row;
-	height: 100vh;
-	width: 100vw;
+	position: relative;
+	height: 100dvh;
+	width: 100dvw;
 	margin: 0px;
 	color: var(--text-color);
 }
@@ -27,7 +28,6 @@ main {
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
-	position: relative;
 	overflow-y: auto;
 	overflow-x: hidden;
 	overscroll-behavior: smooth;
@@ -46,5 +46,9 @@ main:has(#app-sidebar) {
 @media screen and (max-width: 640px) {
 	body {
 		flex-direction: column;
+	}
+
+	main:has(.floating-action) {
+		position: relative;
 	}
 }
