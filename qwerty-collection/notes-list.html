@@ -43,6 +43,7 @@
 					<div class="text-sm text-gray">
 						{{- if .IsFeatured -}}<span class="margin-right-xs">{{icon "pin-fill"}} Pinned &middot;</span>{{- end -}}
 						<span class="dt-published">{{.PublishDate | humanizeTime}}</span>
+						{{- if .EditDate}} &middot; <time class="dt-updated" datetime="{{.EditDate | isoDate}}">edited {{.EditDate | humanizeTime}}</time>{{end}}
 					</div>
 				</div>
 			</div>

@@ -18,6 +18,7 @@
 		<div class="text-sm">
 			{{- if eq "published" .StateID -}}
 				{{.PublishDate | longDate}}
+				{{- if .EditDate}} &middot; Edited <time class="dt-updated" datetime="{{.EditDate | isoDate}}">{{.EditDate | longDate}}</time>{{end}}
 			{{- else -}}
 				Draft: Last Edited {{.UpdateDate | longDate}}
 			{{- end -}}

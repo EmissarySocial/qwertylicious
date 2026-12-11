@@ -14,7 +14,7 @@
 				<div class="text-lg bold qwerty-outbox-item-title">{{.Name}}</div>
 				<div class="text-sm text-gray qwerty-outbox-item-description">{{.Description}}</div>
 			</div>
-			<div class="padding text-sm text-gray qwerty-outbox-item-date">{{.PublishDate | shortDate}}</div>
+			<div class="padding text-sm text-gray qwerty-outbox-item-date">{{.PublishDate | shortDate}}{{if .EditDate}} &middot; Edited <time class="dt-updated" datetime="{{.EditDate | isoDate}}">{{.EditDate | shortDate}}</time>{{end}}</div>
 		</a>
 		<!-- The handle starts a drag (Sortable's handle option); a click on it must not open the article -->
 		{{- if $canSort -}}
