@@ -49,8 +49,8 @@
       return;
     }
 
-    const side = parent.firstElementChild === source ? 'left'
-              : parent.lastElementChild === source ? 'right'
+    const side = parent.firstElementChild.style.display !== 'none' ? 'left'
+              : parent.lastElementChild.style.display !== 'none' ? 'right'
               : 'center';
 
     const btn = Object.assign(document.createElement('a'), {
