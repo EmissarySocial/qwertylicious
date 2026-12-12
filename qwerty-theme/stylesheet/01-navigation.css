@@ -19,11 +19,6 @@ nav {
 	}
 }
 
-main .page:not(#app-sidebar) {
-	width: 100%;
-	max-width: 640px;
-}
-
 .page:has(.top):has(.bottom) {
 	display: flex;
 	flex-direction: column;

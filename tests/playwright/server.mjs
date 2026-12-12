@@ -243,7 +243,7 @@ function galleryTiles(collection) {
 		const cover = post.files.length > 0 ? `<img src="/${post.id}/attachments/${post.files[0].id}.webp?width=480&height=480" alt="" loading="lazy">` : ""
 		return `<div role="button" tabindex="0" class="qwerty-gallery-item hover-trigger turboclick" hx-get="/${post.id}/modal" hx-push-url="false" aria-label="Photo">${cover}${mark}<div class="hover-show pos-absolute-top-right"><button type="button" class="edit-circle turboclick" hx-get="/${post.id}/edit" hx-trigger="click consume" hx-push-url="false" aria-label="Edit" title="Edit"><i class="bi bi-pencil"></i></button></div></div>`
 	}).join("")
-	return `<div class="qwerty-gallery">${tiles}</div>`
+	return `<div class="qwerty-gallery full-width">${tiles}</div>`
 }
 
 // readBody collects a request's body

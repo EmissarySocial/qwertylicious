@@ -19,7 +19,7 @@
 
 {{- if $location.HasGeocode -}}
 	<div class="p-location margin-top-lg">
-		<div class="qwerty-map" data-static="true" data-tiles="{{.MapTiles.Href}}" data-attribution="{{.MapTiles.Description}}" data-latitude="{{$location.Latitude}}" data-longitude="{{$location.Longitude}}" data-zoom="15">
+		<div class="qwerty-map full-width" data-static="true" data-tiles="{{.MapTiles.Href}}" data-attribution="{{.MapTiles.Description}}" data-latitude="{{$location.Latitude}}" data-longitude="{{$location.Longitude}}" data-zoom="15">
 			<div class="qwerty-map-canvas" style="width:100%; aspect-ratio:16/9; border-radius:var(--border-radius);"></div>
 			<div hidden>
 				<div class="qwerty-map-marker" data-latitude="{{$location.Latitude}}" data-longitude="{{$location.Longitude}}"></div>

@@ -90,7 +90,7 @@
 {{- $events := ($query.ByStartDate.All).Slice -}}
 
 <!-- Toolbar, the same in every view: Previous / Today / Next, the range's title centered, then the three views, each in the same ?tag= -->
-<div class="qwerty-calendar-toolbar flex-row flex-wrap flex-align-center margin-bottom">
+<div class="qwerty-calendar-toolbar full-width flex-row flex-wrap flex-align-center margin-bottom">
 	<div class="qwerty-calendar-nav flex-row flex-align-center">
 		<button type="button" class="turboclick icon" aria-label="Previous" hx-get="/{{$collectionID}}/list?view={{$view}}&startDate={{$previousKey}}{{$tagQuery}}" hx-target="#profile-tabs" hx-swap="outerHTML show:none" hx-push-url="{{$profileTab}}&view={{$view}}&startDate={{$previousKey}}{{$tagQuery}}">{{icon "chevron-left"}}</button>
 		<button type="button" class="turboclick" hx-get="/{{$collectionID}}/list?view={{$view}}{{$tagQuery}}" hx-target="#profile-tabs" hx-swap="outerHTML show:none" hx-push-url="{{$profileTab}}&view={{$view}}{{$tagQuery}}">Today</button>
@@ -114,7 +114,7 @@
 	<!-- List: the month's events, one row each, under the day they start -->
 	{{- $days := groupie -}}
 	{{- $count := 0 -}}
-	<div class="qwerty-calendar-list card">
+	<div class="qwerty-calendar-list full-width card">
 		{{- range $events -}}
 			{{- if eq (.StartDate.Format "2006-01") $monthKey -}}
 				{{- $count = add $count 1 -}}
@@ -140,7 +140,7 @@
 {{- else -}}
 
 	<!-- Month or Week: a grid of days, Sunday first -->
-	<div class="qwerty-calendar-grid qwerty-calendar-{{$view}}">
+	<div class="qwerty-calendar-grid full-width qwerty-calendar-{{$view}}">
 		{{- range $index := seq 7 -}}
 			{{- $day := $gridStart.AddDate 0 0 $index -}}
 			<div class="qwerty-calendar-weekday">{{$day.Format "Mon"}}</div>

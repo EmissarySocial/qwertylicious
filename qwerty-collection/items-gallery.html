@@ -32,13 +32,13 @@
 			<!-- The author drags tiles by their handles, and Sortable's update event posts the new order -->
 			<!-- RULE: only All drags, because ranking a filtered few would move the photos hidden between them -->
 			<!-- RULE: hx-push-url="false" is the form's own, and each tile sets its own (see AGENTS.md) -->
-			<form class="qwerty-gallery" hx-post="/{{.StreamID}}/sort" hx-trigger="update" hx-push-url="false" hx-disinherit="hx-push-url"
+			<form class="qwerty-gallery full-width" hx-post="/{{.StreamID}}/sort" hx-trigger="update" hx-push-url="false" hx-disinherit="hx-push-url"
 				data-sortable-handle=".drag-handle" data-sortable-draggable=".qwerty-gallery-item" script="install sortContainer">
 				{{- template "gallery-tiles" (array $page $canEdit true true $tag) -}}
 				{{- template "gallery-more" (array .StreamID $page true $tag) -}}
 			</form>
 		{{- else -}}
-			<div class="qwerty-gallery">
+			<div class="qwerty-gallery full-width">
 				{{- template "gallery-tiles" (array $page $canEdit true false $tag) -}}
 				{{- template "gallery-more" (array .StreamID $page true $tag) -}}
 			</div>
@@ -54,7 +54,7 @@
 		{{- if and $pinned.IsEmpty $page.IsEmpty -}}
 			{{- template "tag-empty" (array "photos" $tag) -}}
 		{{- else -}}
-			<div class="qwerty-gallery">
+			<div class="qwerty-gallery full-width">
 				{{- template "gallery-tiles" (array $pinned $canEdit false false $tag) -}}
 				{{- template "gallery-tiles" (array $page $canEdit false false $tag) -}}
 				{{- template "gallery-more" (array .StreamID $page false $tag) -}}

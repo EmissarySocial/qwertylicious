@@ -5,7 +5,7 @@
 {{- $isCustom := index . 2 -}}
 {{- $tag := index . 3 -}}
 {{- if $page.IsLength 30 -}}
-	<div class="qwerty-gallery-more"
+	<div class="qwerty-gallery-more full-width"
 		hx-get="/{{$collectionID}}/gallery-page?{{if $isCustom}}rank=LT:{{$page.Last.Rank}}{{else}}publishDate=LT:{{$page.Last.PublishDate}}{{end}}{{if ne `` $tag}}&tag={{$tag | urlquery}}{{end}}"
 		hx-trigger="intersect once"
 		hx-target="this"

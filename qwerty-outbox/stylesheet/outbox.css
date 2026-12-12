@@ -27,7 +27,7 @@
 #profile-tabs {
 	width: 100%;
 
-	& > *:not(.qwerty-gallery):not(.qwerty-map) {
+	& > *:not(.full-width) {
 		max-width: 640px;
 		margin-left: auto;
 		margin-right: auto;

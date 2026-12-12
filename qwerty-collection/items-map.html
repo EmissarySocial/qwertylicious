@@ -23,7 +23,7 @@
 {{- template "tag-pills" (array . $tags $tag "") -}}
 
 <!-- RULE: the canvas keeps its id and hx-preserve, so a pill keeps the drawn map and redraws only its markers (see AGENTS.md) -->
-<div class="qwerty-map margin-bottom" data-tiles="{{$mapTiles.Href}}" data-attribution="{{$mapTiles.Description}}" data-latitude="{{if $location.HasGeocode}}{{$location.Latitude}}{{end}}" data-longitude="{{if $location.HasGeocode}}{{$location.Longitude}}{{end}}" data-zoom="{{.Data `zoom`}}" data-tag="{{$tag}}">
+<div class="qwerty-map full-width margin-bottom" data-tiles="{{$mapTiles.Href}}" data-attribution="{{$mapTiles.Description}}" data-latitude="{{if $location.HasGeocode}}{{$location.Latitude}}{{end}}" data-longitude="{{if $location.HasGeocode}}{{$location.Longitude}}{{end}}" data-zoom="{{.Data `zoom`}}" data-tag="{{$tag}}">
 	<div id="qwerty-map-{{.StreamID}}" class="qwerty-map-canvas qwerty-map-large rounded" hx-preserve="true"></div>
 
 	<div hidden>
