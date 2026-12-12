@@ -293,6 +293,8 @@ nav {
 	}
 
 	#nav-menu-panel {
+		height: calc(100dvh - var(--rhythm) * 5.5);
+		margin-top: calc(var(--rhythm) * 5.5);
 		z-index: 101;
 	}
 
