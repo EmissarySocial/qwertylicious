@@ -104,9 +104,9 @@
 			roles: ["author"]
 			steps: [
 				{do:"switch", expression:"{{.ContentFormat}}", cases:{
-					MARKDOWN: {do:"edit-content", format:"MARKDOWN"}
-					HTML: {do:"edit-content", format:"HTML"}
-				}, default:{do:"edit-content", format:"EDITORJS"}}
+					MARKDOWN: {do:"edit-content", method:"post", format:"MARKDOWN"}
+					HTML: {do:"edit-content", method:"post", format:"HTML"}
+				}, default:{do:"edit-content", method:"post", format:"EDITORJS"}}
 				{do:"process-content", add-links:false, remove-html:false}
 				{do:"save"}
 			]
