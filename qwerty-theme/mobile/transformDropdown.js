@@ -1,17 +1,19 @@
 (() => {
   const MOBILE = () => window.innerWidth < 768;
-  const MIN_ITEMS = 6;
+  const MAX_ITEMS = 3; // set to 0 to disable max-item check
 
   function backButton() {
     const button = document.querySelector('a:has(.bi-chevron-left:not(.button))');
     button?.classList.add('button', 'icon');
   }
 
-  function transformDropdown(source, itemSelector, minItems = MIN_ITEMS) {
+  function transformDropdown(source, itemSelector, maxItems = MAX_ITEMS) {
     if (!source) return;
 
     const parent = source.parentElement;
-    const existing = parent.querySelector(':scope > .dropdown[data-auto]');
+    const existing = [...parent.children].find(el =>
+      el.matches('.dropdown[data-auto]') && el.nextElementSibling === source
+    );
     const all = [...source.querySelectorAll(itemSelector)];
 
     // Pull out back-links and turn them into icon buttons
@@ -25,9 +27,8 @@
     });
 
     const items = all.filter(el => !extracted.includes(el));
-    const shouldTransform = MOBILE() || items.length >= minItems;
+    const shouldTransform = MOBILE() || maxItems > 0 && items.length > maxItems;
 
-    // Bail out: restore original state
     if (!shouldTransform) {
       existing?.remove();
       source.style.display = '';
@@ -54,7 +55,7 @@
 
     const btn = Object.assign(document.createElement('a'), {
       className: 'button',
-      innerHTML: `${active.textContent.trim()} <i class="bi bi-chevron-down text-sm"></i>`,
+      innerHTML: `<span class="label">${active.textContent.trim()}</span> <i class="bi bi-chevron-down text-sm"></i>`,
     });
 
     const content = Object.assign(document.createElement('div'), {
@@ -82,6 +83,7 @@
   function apply() {
     backButton();
     transformDropdown(document.querySelector('#menu-bar .left'), 'a');
+    transformDropdown(document.querySelector('.pills'), 'a');
     transformDropdown(document.querySelector('.tabs'), 'a');
     transformDropdown(document.querySelector('[role="tablist"]'), 'a');
   }

@@ -1,0 +1,5 @@
+.message {
+  padding: calc(var(--rhythm) * 2);
+  margin-bottom: calc(var(--rhythm) * 2);
+  border-radius: var(--border-radius);
+}

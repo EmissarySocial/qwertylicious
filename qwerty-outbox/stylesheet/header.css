@@ -2,13 +2,17 @@
 	width: 100%;
 	border: 1px solid var(--page-border);
 	border-radius: var(--border-radius);
-	overflow: hidden;
 }
 
+#profile-banner, .hide:has(#profile-banner-upload) {
+	border-top-left-radius: inherit;
+	border-top-right-radius: inherit;
+	overflow: clip;
+}
 
 #profile-banner img {
-	aspect-ratio: 3/1;
 	object-fit: cover;
+	aspect-ratio: 3/1;
 }
 
 /* The owner's empty banner: a gray box the same shape as a banner, to click or drop an image on */
@@ -32,7 +36,7 @@
   background-color: var(--page-background);
 }
 
-#profile-stats, #profile-links, .profile {
+#profile-stats, #profile-links {
 	display: flex;
 	flex-wrap: wrap;
 	gap: calc(var(--rhythm) * 1.5);
@@ -44,6 +48,14 @@
 		flex-direction: row;
 		align-items: center;
 		gap: calc(var(--rhythm) * 0.5);
+	}
+}
+
+.clickable {
+	color: var(--text-color-secondary);
+
+	&:hover {
+		color: var(--link-color);
 	}
 }
 

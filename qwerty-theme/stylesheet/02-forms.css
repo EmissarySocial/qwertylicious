@@ -12,6 +12,13 @@ button:not([role="tab"]), .button,
 	background-color: var(--button-background);
 	color: var(--button-color);
 
+	.label {
+		display: inline-block;
+		max-width: 16ch;
+		text-overflow: ellipsis;
+		overflow-x: clip;
+	}
+
 	& + button, & + .button {
 		margin-left: calc(var(--rhythm) / 2)
 	}
@@ -25,7 +32,7 @@ button:not([role="tab"]), .button,
 	}
 
 	&.icon, &.edit-circle {
-		min-height: calc(var(--rhythm) * 4.5);
+		min-height: calc(var(--rhythm) * 2);
 		align-content: center;
 		text-align: center;
 		aspect-ratio: 1/1;
@@ -372,4 +379,18 @@ button.edit-circle,
    RULE: !important, to beat the margin-bottom-lg utility that replies-tabs puts on the bar */
 .corner-tabs > [role="tablist"] {
 	margin: 0 !important;
+}
+
+.floating-action {
+	position: absolute;
+	top: var(--rhythm);
+	right: var(--rhythm);
+}
+
+@media screen and (max-width: 640px) {
+	.floating-action {
+		position: fixed;
+		top: calc(var(--rhythm) / 3);
+		right: var(--rhythm);
+	}
 }

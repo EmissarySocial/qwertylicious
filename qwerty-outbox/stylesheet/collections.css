@@ -227,12 +227,9 @@
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	gap: var(--rhythm);
 	margin: calc(var(--window-padding) * -1) calc(var(--window-padding) * -1) var(--window-padding);
-	padding: var(--rhythm) calc(var(--window-padding) - var(--rhythm));
+	padding: var(--rhythm);
 	border-bottom: solid 1px var(--page-border);
 	background-color: var(--page-background);
-
-	/* RULE: room at the right for the corner's pencil and X (.corner-pencil), which paint over this bar */
-	padding-right: calc(var(--rhythm) * 15);
 }
 
 .qwerty-entry-neighbor {
@@ -246,6 +243,7 @@
 	text-decoration: none;
 
 	&:hover {
+		color: var(--text-color);
 		background-color: color-mix(in srgb, var(--page-border) 50%, var(--page-background));
 		text-decoration: none;
 	}
