@@ -5,7 +5,7 @@
 {{- $userID := $outbox.UserID -}}
 {{- $collections := ($outbox.Outbox.Where "templateId" "qwerty-collection").ByRank.Slice -}}
 
-<div role="tablist" class="pills">
+<div role="tablist" class="pills" style="view-transition-name: profile-tabs;">
 	<!-- RULE: a tab replaces the address instead of pushing it, so Back skips tab switches (see AGENTS.md) -->
 	{{- range $collections -}}
 		{{- $tabID := .ObjectID.Hex -}}
