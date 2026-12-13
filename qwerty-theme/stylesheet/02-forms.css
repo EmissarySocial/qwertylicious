@@ -37,10 +37,6 @@ button:not([role="tab"]), .button,
 		text-align: center;
 		aspect-ratio: 1/1;
 
-		&.placeholder {
-			display: none;
-		}
-
 		i {
 			color: var(--text-color-secondary);
 		}
