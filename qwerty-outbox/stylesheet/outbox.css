@@ -28,7 +28,7 @@
 	width: 100%;
 
 	& > *:not(.full-width) {
-		max-width: 640px;
+		max-width: 1024px;
 		margin-left: auto;
 		margin-right: auto;
 	}
@@ -39,10 +39,10 @@
    that margin, so the row carries the margin instead. */
 
 .profile-tabs-row {
-	max-width: 640px;
+	max-width: 1024px;
 	margin-left: auto;
 	margin-right: auto;
-	justify-content: space-between;
+	justify-content: center;
 	margin-bottom: calc(var(--rhythm) * 2);
 }
 
