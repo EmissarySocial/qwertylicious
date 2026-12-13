@@ -1,10 +1,29 @@
 (() => {
-  const MOBILE = () => window.innerWidth < 768;
-  const MAX_ITEMS = 3; // set to 0 to disable max-item check
+  const MAX_ITEMS = 0; // set to 0 to disable max-item check (the tabs are measured instead)
 
   function backButton() {
     const button = document.querySelector('a:has(.bi-chevron-left:not(.button))');
     button?.classList.add('button', 'icon');
+  }
+
+  // overflows returns true when the source's natural width is wider than the room its parent leaves for it
+  function overflows(source, parent, existing) {
+    const style = source.style;
+    const saved = [style.display, style.width, style.whiteSpace];
+    style.display = '';
+    style.width = 'max-content';
+    style.whiteSpace = 'nowrap';
+    const natural = source.getBoundingClientRect().width;
+    [style.display, style.width, style.whiteSpace] = saved;
+
+    const used = [...parent.children]
+      .filter(el => el !== source && el !== existing && el.offsetParent !== null)
+      .reduce((sum, el) => {
+        const css = getComputedStyle(el);
+        return sum + el.offsetWidth + parseFloat(css.marginLeft) + parseFloat(css.marginRight);
+      }, 0);
+
+    return natural > parent.clientWidth - used;
   }
 
   function transformDropdown(source, itemSelector, maxItems = MAX_ITEMS) {
@@ -27,7 +46,7 @@
     });
 
     const items = all.filter(el => !extracted.includes(el));
-    const shouldTransform = MOBILE() || maxItems > 0 && items.length > maxItems;
+    const shouldTransform = maxItems > 0 && items.length > maxItems || overflows(source, parent, existing);
 
     if (!shouldTransform) {
       existing?.remove();
