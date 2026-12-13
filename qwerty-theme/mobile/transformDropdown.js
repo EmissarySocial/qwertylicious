@@ -107,6 +107,12 @@
     transformDropdown(document.querySelector('[role="tablist"]'), 'a');
   }
 
+  let frame = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(apply);
+  });
+
   document.addEventListener('DOMContentLoaded', apply);
   document.body.addEventListener('htmx:afterSwap', apply);
 })();
