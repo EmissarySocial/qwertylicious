@@ -83,7 +83,10 @@
 
     for (const item of items) {
       const clone = item.cloneNode(true);
+      // RULE: a clone is not a tab, so lookups of the selected tab find only the hidden original
       clone.removeAttribute('id');
+      clone.removeAttribute('role');
+      clone.removeAttribute('aria-selected');
       clone.classList.remove('tab');
       clone.classList.add('dropdown-item');
       if (item === active) clone.classList.add('selected');

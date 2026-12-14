@@ -51,7 +51,7 @@ npx playwright show-report        # the HTML report of the last run
 | `/articles/sort` | Posting a new order, answered as Emissary's `sort` step does, with `HX-Reswap: none` |
 | `/@photographer` | A profile with a Photo Gallery tab open below a 300px header, its pill row tagged `travel` and `food`, and photos taller than the window |
 | `/gallery/list` | That tab, as a pill swaps it into `#profile-tabs`, with `?tag=` selecting a pill |
-| `/@columnist` | A profile with two collections below a 300px header, Essays and Scrapbook, inside the profile frame. Essays is open: an Articles tab whose pill row is tagged `travel` and `food`, with three cards, few enough that the tab ends above the bottom of the window. `?tag=` selects a pill, and `?tab=scrapbook` opens Scrapbook instead |
+| `/@columnist` | A profile with two collections below a 300px header, Essays and Scrapbook, inside the profile frame. Essays is open: an Articles tab whose pill row is tagged `travel` and `food`, with three cards, few enough that the tab ends above the bottom of the window. `?tag=` selects a pill, `?tab=scrapbook` opens Scrapbook instead, and `&dropdown` loads `qwerty-theme/mobile`, which turns the tab bar into a dropdown when it does not fit its row. It carries the owner's `refreshPage` listener from `qwerty-outbox/outbox.html` |
 | `/essays/list` | That tab, as a pill or the Essays tab swaps it into `#profile-tabs` |
 | `/scrapbook/list` | The Scrapbook tab: no pills, and content taller than the window |
 | `/@cartographer` | A profile with a Map tab open below a 300px header: three places in California, tagged `travel` and `food`, with no saved view. `?tag=` selects a pill |
@@ -59,6 +59,7 @@ npx playwright show-report        # the HTML report of the last run
 | `/.themes/global/resources/leaflet-1.9.4/…` | Emissary's Leaflet stylesheet, script, and marker images |
 | `/.themes/global/resources/editorjs-2.31.7/…` | Emissary's EditorJS and its tools, for both editor pages |
 | `/.themes/qwerty-theme/maps` | `qwerty-theme/maps` |
+| `/.themes/qwerty-theme/mobile` | `qwerty-theme/mobile` |
 | `/tiles/…` | One gray square for every map tile |
 | `/handle` | A profile's handle, which copies the full `@author@example.social` |
 
