@@ -38,7 +38,7 @@
 		</div>
 	{{- else if or $hasBannerImage $hasBannerColor -}}
 		<div id="profile-banner" class="pos-relative">
-			<img src="{{.ImageURL}}" class="width-100%">
+			<img src="{{.ImageURL}}" alt="" class="width-100%">
 			<!-- The banner image is removed only from Edit Profile -->
 		</div>
 	{{- end -}}
@@ -46,7 +46,7 @@
 	<!-- Author Name -->
 	<div class="padding md:flex-row flex-align-middle md:flex-align-start pos-relative">
 		<div class="width-128 height-100 margin-right-sm">
-			<img id="profile-icon" src="{{.IconURL}}" class="width-100%" aria-hidden="true">
+			<img id="profile-icon" src="{{.IconURL}}" alt="" class="width-100%" aria-hidden="true">
 		</div>
 		<div class="width-100%">
 			<h1 id="profile-name" class="text-2xl bold margin-none align-left" style="line-height: 120%">{{.DisplayName}}</h1>

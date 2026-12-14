@@ -1,7 +1,7 @@
 {{- $products := .Products -}}
 
 {{- if $products.NotEmpty -}}
-	<div class="margin-top align-center"><img src="{{.IconURL}}" class="circle width-64"></div>
+	<div class="margin-top align-center"><img src="{{.IconURL}}" alt="" class="circle width-64"></div>
 	<div class="bold text-lg margin-bottom-lg align-center">Subscribe to {{.DisplayName}}</div>
 
 	{{- $permalink := .Permalink -}}

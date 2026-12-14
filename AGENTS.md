@@ -77,6 +77,10 @@ The settings form in [theme.hjson](qwerty-theme/theme.hjson) ends with two selec
 - **The element's own `::before` and `::after` are taken,** and it becomes `position: relative`.
 - **Hover shows it only where there is a pointer** (`@media (hover: hover)`); `:focus-visible` shows it everywhere.
 
+## An item's icon takes its alt text from `data.iconDescription`, wherever it is drawn
+
+Every `<img>` of an item's `IconURL` (its page, its modal, and every card or list that shows it) writes ``alt="{{.Data.GetString `iconDescription`}}"`` on a `StreamSummary`, or ``alt="{{.Data `iconDescription`}}"`` on a Stream. An item with no description then gets `alt=""`, which marks the image decorative; leaving `alt` off lets a screen reader read the file name instead (BUG-006118). Every other image follows Emissary's rule in its `_embed/templates/AGENTS.md`: avatars get `alt=""`, and a remote image reads `.AltText`, never `.Summary`.
+
 ## Collection items open as modals over their tab
 
 A photo, place, timeline entry, event, and episode share one pattern. Its `view` includes its `modal`, drawn over its collection's tab through `as-modal`'s `background-url` (``/@{{(.Parent `view`).ParentID}}?tab={{.ParentID}}``), with its own URL (`replace-url`) and `head.html`. When that lookup fails or the visitor cannot see the profile, the item's `page` action is drawn behind it instead (`background: "page"`). Emissary's `modal-url.js` restores the tab's address on close, and peers still get JSON-LD at `/{id}`, because content negotiation runs before any action.
