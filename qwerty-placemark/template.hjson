@@ -20,9 +20,10 @@
 			label: {type:"string", maxLength:128}
 			summary: {type:"string", format:"markdown", maxLength:2048}
 			iconUrl: {type:"string", format:"url"}
-			location: {type:"object", properties: {
-				name: {type:"string"}
-				formatted: {type:"string"}
+			// Required: a place is saved only with its coordinates, which the map needs
+			location: {type:"object", required:true, properties: {
+				name: {type:"string", required:false}
+				formatted: {type:"string", required:false}
 				latitude: {type:"number"}
 				longitude: {type:"number"}
 			}}
@@ -69,17 +70,23 @@
 						{
 							do: "edit"
 							form: {
-								type: "layout-vertical"
+								type: "layout-tabs"
 								label: "Add a Place"
 								children: [
-									{type:"text", path:"label", label:"Name", options:{required:true}}
-									{type:"place", path:"location", label:"Location", options:{placeholder:"Search for an address or place...", endpoint:"/.geocode/autocomplete", required:true}}
-									{type:"textarea", path:"summary", label:"Summary", description:"(PUBLIC) Shows beneath the name.  Markdown is allowed.", options:{rows:2}}
-									// The place's hashtags as checkboxes, with no label or description of its own (see AGENTS.md)
-									{type:"html-remote", path:"data.tags", options:{url:"/{{.ParentID.Hex}}/add?action=tag-options"}}
-									{type:"upload", path:"iconUrl", label:"Photo", options:{accept:"image/*"}}
-									{type:"textarea", path:"content.raw", label:"Details", description:"(PUBLIC) The full write-up on its own page.  Markdown is allowed.", options:{rows:12}}
-									{type:"toggle", path:"data.hardWraps", options:{false-text:"Keep line breaks as typed?", true-text:"Keeping line breaks as typed."}}
+									{type:"layout-vertical", label:"General", children:[
+										{type:"text", path:"label", label:"Name", options:{required:true}}
+										{type:"place", path:"location", label:"Location", options:{placeholder:"Search for an address or place...", endpoint:"/.geocode/autocomplete"}}
+										{type:"upload", path:"iconUrl", label:"Photo", options:{accept:"image/*"}}
+									]}
+									{type:"layout-vertical", label:"Description", children:[
+										{type:"textarea", path:"summary", label:"Summary", description:"(PUBLIC) Shows beneath the name.  Markdown is allowed.", options:{rows:2}}
+										{type:"textarea", path:"content.raw", label:"Details", description:"(PUBLIC) The full write-up on its own page.  Markdown is allowed.", options:{rows:12}}
+										{type:"toggle", path:"data.hardWraps", options:{false-text:"Keep line breaks as typed?", true-text:"Keeping line breaks as typed."}}
+									]}
+									{type:"layout-vertical", label:"Hashtags", children:[
+										// The place's hashtags as checkboxes, with no label or description of its own (see AGENTS.md)
+										{type:"html-remote", path:"data.tags", options:{url:"/{{.ParentID.Hex}}/add?action=tag-options"}}
+									]}
 								]
 							}
 						}
@@ -168,7 +175,7 @@
 										label: "General"
 										children: [
 											{type:"text", path:"label", label:"Name", options:{required:true}}
-											{type:"place", path:"location", label:"Location", options:{placeholder:"Search for an address or place...", endpoint:"/.geocode/autocomplete", required:true}}
+											{type:"place", path:"location", label:"Location", options:{placeholder:"Search for an address or place...", endpoint:"/.geocode/autocomplete"}}
 											{type:"upload", path:"iconUrl", label:"Photo", options:{accept:"image/*", delete:"/{{.ID}}/delete-icon"}}
 										]
 									}
