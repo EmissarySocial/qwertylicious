@@ -656,10 +656,10 @@ async function uploadRoute(request, response, path, url) {
 	return true
 }
 
-// profileTabLink is one tab link of qwerty-common/profile-tabs.html, read from the template, for the collection $tabID on $userID's profile
-function profileTabLink(label, tabID, userID, selected) {
+// profileTabLink is one tab link of qwerty-common/profile-tabs.html, read from the template, for the collection $tabID on $username's profile
+function profileTabLink(label, tabID, username, selected) {
 	const link = stripComments(read(join(qwerty, "qwerty-common/profile-tabs.html"))).match(/<a [^>]*>/)[0]
-	return link.replaceAll("{{$tabID}}", tabID).replaceAll("{{$userID}}", userID)
+	return link.replaceAll("{{$tabID}}", tabID).replaceAll("{{$username}}", username)
 		.replace(/\{\{if [^}]*\}\}true\{\{else\}\}false\{\{end\}\}/, selected ? "true" : "false") + `${label}</a>`
 }
 
@@ -680,6 +680,13 @@ function profileFrame(tab) {
 function profileStaleListener() {
 	const source = stripComments(read(join(qwerty, "qwerty-outbox/outbox.html")))
 	return source.match(/<div hidden script="on profileStale [^"]*"><\/div>/)[0]
+}
+
+// profileReload is qwerty-outbox/outbox.html's refreshPage listener for the owner, read from the template, for $username's profile
+function profileReload(username) {
+	const source = stripComments(read(join(qwerty, "qwerty-outbox/outbox.html")))
+	const listener = source.match(/<div\s+hx-get="\/@\{\{\.Username\}\}"[\s\S]*?<\/div>/)[0]
+	return listener.replaceAll("{{.Username}}", username)
 }
 
 // sortForm is qwerty-common/layout.html's sortable branch up to its cards: the form's opening tag, and anything it loads first
@@ -875,7 +882,7 @@ const routes = {
 	"/articles/list": () => ["text/html", profileArticles()],
 	"/@photographer": () => ["text/html", page(`<main><div><div style="height: 300px">The profile's header</div>${galleryTab("")}</div></main>`)],
 	"/gallery/list": (url) => ["text/html", galleryTab(url.searchParams.get("tag") || "")],
-	"/@columnist": (url) => ["text/html", page(`<main><div><div style="height: 300px">The profile's header</div>${profileFrame(url.searchParams.get("tab") == "scrapbook" ? scrapbookTab() : essaysTab(url.searchParams.get("tag") || ""))}</div></main>`)],
+	"/@columnist": (url) => ["text/html", page(`<main>${url.searchParams.has("dropdown") ? `<script src="/.themes/qwerty-theme/mobile"></script>` : ""}<div><div style="height: 300px">The profile's header</div>${profileFrame(url.searchParams.get("tab") == "scrapbook" ? scrapbookTab() : essaysTab(url.searchParams.get("tag") || ""))}</div>${profileReload("columnist")}</main>`)],
 	"/essays/list": (url) => ["text/html", essaysTab(url.searchParams.get("tag") || "")],
 	"/scrapbook/list": () => ["text/html", scrapbookTab()],
 	"/@cartographer": (url) => ["text/html", page(`<main><div><div style="height: 300px">The profile's header</div>${mapTab(url.searchParams.get("tag") || "")}</div></main>`)],
@@ -883,6 +890,7 @@ const routes = {
 	"/.themes/qwerty-theme/carousel": () => ["text/javascript", concat(join(qwerty, "qwerty-theme/carousel"))],
 	"/.themes/qwerty-theme/podcast": () => ["text/javascript", concat(join(qwerty, "qwerty-theme/podcast"))],
 	"/.themes/qwerty-theme/maps": () => ["text/javascript", concat(join(qwerty, "qwerty-theme/maps"))],
+	"/.themes/qwerty-theme/mobile": () => ["text/javascript", concat(join(qwerty, "qwerty-theme/mobile"))],
 	"/handle": () => ["text/html", page(profileUsername())],
 	...Object.fromEntries(articles.map((article) => [`/${article.token}`, () => ["text/html", `<h1>${article.title}</h1>`]])),
 	...Object.fromEntries(essays.map((essay) => [`/${essay.token}`, () => ["text/html", `<h1>${essay.title}</h1>`]])),

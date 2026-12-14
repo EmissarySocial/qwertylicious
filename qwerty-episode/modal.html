@@ -36,7 +36,7 @@
 		<div class="flex-grow">
 			{{- if ne "" $podcast.Label -}}
 				<!-- The podcast's name links to its tab on the profile -->
-				<div class="text-sm text-uppercase bold"><a href="/@{{$podcast.ParentID}}?tab={{.ParentID}}" class="text-nocolor text-gray turboclick">{{$podcast.Label}}</a></div>
+				<div class="text-sm text-uppercase bold"><a href="/@{{($podcast.ParentOutbox `view`).Username}}?tab={{.ParentID}}" class="text-nocolor text-gray turboclick">{{$podcast.Label}}</a></div>
 			{{- end -}}
 			<!-- id="modal-title" from the start, or the modal script adds it after the first paint and the title jumps in size -->
 			<h2 id="modal-title" class="p-name margin-none">{{.Label}}</h2>

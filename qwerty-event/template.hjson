@@ -143,7 +143,7 @@
 			steps: [
 				{
 					do: "as-modal"
-					background-url: "/@{{(.Parent `view`).ParentID}}?tab={{.ParentID}}"
+					background-url: "/@{{((.Parent `view`).ParentOutbox `view`).Username}}?tab={{.ParentID}}"
 					background: "page"
 					replace-url: "/{{.StreamID}}"
 					head: [

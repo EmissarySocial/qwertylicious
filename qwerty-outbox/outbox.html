@@ -105,10 +105,10 @@
 	{{- if $isMyself -}}
 		<div id="outbox-refresh-{{.UserID}}" hx-preserve>
 
-			<!-- Reloads keep ?tab=, ?view=, ?startDate=, and ?tag= from the address bar, else the tab open on screen -->
+			<!-- Reloads keep ?tab=, ?view=, ?startDate=, and ?tag= from the address bar, else the tab bar's selected tab (see AGENTS.md) -->
 			<div 
-				hx-get="/@{{.UserID}}" 
-				hx-vals='js:{tab: new URLSearchParams(window.location.search).get("tab") || ((document.querySelector("#profile-tabs [role=tab][aria-selected=true]") || {}).id || "").replace("tab-", ""), view: new URLSearchParams(window.location.search).get("view") || "", startDate: new URLSearchParams(window.location.search).get("startDate") || "", tag: new URLSearchParams(window.location.search).get("tag") || ""}'
+				hx-get="/@{{.Username}}" 
+				hx-vals='js:{tab: new URLSearchParams(window.location.search).get("tab") || ((document.querySelector("#profile-tabs [role=tablist] > [role=tab][aria-selected=true]") || {}).id || "").replace("tab-", ""), view: new URLSearchParams(window.location.search).get("view") || "", startDate: new URLSearchParams(window.location.search).get("startDate") || "", tag: new URLSearchParams(window.location.search).get("tag") || ""}'
 				hx-trigger="refreshPage from:window" 
 				hx-target="main" 
 				hx-swap="innerHTML"
@@ -120,8 +120,8 @@
 
 			<div hx-ext="sse" sse-connect="/@me/sse">
 				<div 
-					hx-get="/@{{.UserID}}" 
-					hx-vals='js:{tab: new URLSearchParams(window.location.search).get("tab") || ((document.querySelector("#profile-tabs [role=tab][aria-selected=true]") || {}).id || "").replace("tab-", ""), view: new URLSearchParams(window.location.search).get("view") || "", startDate: new URLSearchParams(window.location.search).get("startDate") || "", tag: new URLSearchParams(window.location.search).get("tag") || ""}'
+					hx-get="/@{{.Username}}" 
+					hx-vals='js:{tab: new URLSearchParams(window.location.search).get("tab") || ((document.querySelector("#profile-tabs [role=tablist] > [role=tab][aria-selected=true]") || {}).id || "").replace("tab-", ""), view: new URLSearchParams(window.location.search).get("view") || "", startDate: new URLSearchParams(window.location.search).get("startDate") || "", tag: new URLSearchParams(window.location.search).get("tag") || ""}'
 					hx-trigger="sse:{{.UserID}}"  
 					hx-target="main" 
 					hx-swap="innerHTML"
