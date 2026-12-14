@@ -11,7 +11,7 @@
 			</div>
 
 			{{- if ne "" .IconURL -}}
-				<img src="{{.IconURL}}.webp" class="rounded square width-96 sm:width-128 md:width-192 object-fit-cover qwerty-outbox-item-image">
+				<img src="{{.IconURL}}.webp" alt="{{.Data.GetString `iconDescription`}}" class="rounded square width-96 sm:width-128 md:width-192 object-fit-cover qwerty-outbox-item-image">
 			{{- end -}}
 		</a>
 		<!-- The handle starts a drag (Sortable's handle option); a click on it must not open the article -->

@@ -43,7 +43,7 @@
 							{{- if ne "" .Summary -}}<div class="text-gray">{{.Summary}}</div>{{- end -}}
 						</div>
 						{{- if ne "" .IconURL -}}
-							<img src="{{.IconURL}}.webp?width=192&height=192" alt="" class="rounded square width-96 object-fit-cover flex-shrink-0 margin-left-sm" loading="lazy">
+							<img src="{{.IconURL}}.webp?width=192&height=192" alt="{{.Data.GetString `iconDescription`}}" class="rounded square width-96 object-fit-cover flex-shrink-0 margin-left-sm" loading="lazy">
 						{{- end -}}
 					</a>
 					<!-- The author's pencil, shown while the pointer is over the entry; it opens the entry's editor -->

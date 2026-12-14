@@ -6,7 +6,7 @@
 		<a href="/{{.Token}}" hx-boost="true" class="height-100% card qwerty-outbox-item text-plain text-nocolor flex-column turboclick">
 			{{- if ne "" .IconURL -}}
 				<div class="width-100% rectangle" style="height:200px; overflow:hidden;">
-					<img src="{{.IconURL}}.webp" class="rounded object-fit-cover qwerty-outbox-item-image width-100%">
+					<img src="{{.IconURL}}.webp" alt="{{.Data.GetString `iconDescription`}}" class="rounded object-fit-cover qwerty-outbox-item-image width-100%">
 				</div>
 			{{- end -}}
 			<div class="padding flex-grow">
