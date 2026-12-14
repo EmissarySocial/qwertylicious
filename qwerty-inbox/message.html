@@ -80,7 +80,7 @@
 
 			<div hx-get="/@me/newsfeed/browse-actor?url={{$attributedTo.ID}}" class="flex-row flex-align-center margin-bottom clickable">
 				{{- if $attributedTo.Icon.NotNil -}}
-					<img src="{{$attributedTo.Icon.Href}}" class="circle width-48">
+					<img src="{{$attributedTo.Icon.Href}}" alt="" class="circle width-48">
 				{{- end -}}
 				<div>
 					<div class="text-plain text-lg bold margin-vertical-none">{{$attributedTo.Name}}</div>
@@ -100,7 +100,7 @@
 						{{- $image := $document.ImageOrIcon -}}
 						{{- if $image.NotNil -}}
 							<div class="margin-bottom">
-								<a href="{{$document.URLOrID}}" target="_blank"><img src="{{$image.URL}}" alt="{{$image.Summary}}" class="width-100%" style="{{- if $image.HasDimensions}} aspect-ratio:{{$image.AspectRatio}};{{end}}"/></a>
+								<a href="{{$document.URLOrID}}" target="_blank"><img src="{{$image.URL}}" alt="{{with $image.AltText}}{{.}}{{else}}Open the original post{{end}}" class="width-100%" style="{{- if $image.HasDimensions}} aspect-ratio:{{$image.AspectRatio}};{{end}}"/></a>
 							</div>
 						{{- end -}}
 					{{- end -}}
