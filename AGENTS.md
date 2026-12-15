@@ -53,11 +53,11 @@ A theme's `resources/` folder is served one file per URL, so nothing there corru
 - **The fine steps follow the anchors.** `gray01` to `gray05` split `gray00`–`gray10` into equal steps, and `gray15` is the midpoint of `gray10` and `gray20`.
 - **`--white` and `--black` never flip.** Use them for color on photos and saturated accents; page surfaces use `--gray00` and `--gray100`.
 
-## The theme's settings are Domain `themeData`, and each select lists its default first
+## The theme's settings are Domain `themeData`, and each one reads its schema default until saved
 
 The settings form in [theme.hjson](qwerty-theme/theme.hjson) ends with two selects, Colors and Navigation, which [page.html](qwerty-theme/page.html) reads through `.ThemeData`.
 
-- **The default must stay first.** A Domain that never saved the form has no value, and `.ThemeData` falls back to the schema's `default`. The select marks no option selected, so the browser shows the first, and the first save writes it. With the default first, the page and the form agree.
+- **The page and the form both fall back to the schema's `default`.** A Domain that never saved the form has no value, so `.ThemeData` returns the `default`, and `benpate/form`'s select shows it as selected. The options can therefore go in any order. A server whose `benpate/form` predates that fallback shows the first option instead, and the first save writes it (2026-12-14).
 - **An invalid post is dropped, not saved.** The form refuses a value outside the enum (and the empty string, through `required`) and logs it only at debug level.
 
 **Colors** (`themeData.colorway`) goes into `<html data-theme>`. A new colorway needs a light and a dark `:root[data-theme]` block, a schema `enum` entry, and a select option. An undefined name falls back silently to Emissary's global grays, which `includes-head.html` loads first. `theme-global`'s own pages (sign in, password reset, OAuth) write their own `<html>` and always use the global grays.
