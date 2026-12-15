@@ -187,15 +187,6 @@
 			]
 		}
 
-		delete-image: {
-			roles: ["self"]
-			steps: [
-				{do:"delete-attachments", field:"imageId"}
-				{do:"save"}
-				{do:"search-index", if:"{{.IsIndexable}}"}
-			]
-		}
-
 		delete-background: {
 			roles: ["self"]
 			steps: [
@@ -236,30 +227,6 @@
 				{do:"search-index", if:"{{.IsIndexable}}"}
 				{do:"refresh-page"}
 			]
-		}
-
-		edit-banner: {
-			roles: ["self"]
-			steps: [
-				{do: "as-modal", background:"view", steps:[
-					{
-						do: "edit"
-						form:{
-							label: Edit Banner
-							description: Choose a color or an image to display a banner on your profile.  Leave empty and it will be hidden to visitors.
-							type:layout-vertical
-							children: [
-								{type:"colorpicker", path:"data.color-banner", label:"Background Color", description:"Displays underneath your banner image."}
-								{type:"upload", path:"imageUrl", label:"Banner Image", description:"Displays at the top of your profile page.", options:{accept:"image/*", delete:"/@me/delete-image"}}
-							]
-						}
-					}
-					{do:"upload-attachments", category:"image", fieldname:"imageUrl", attachment-path:"imageId", rules:{types:["webp"]}}
-					{do:"save"}
-					{do:"search-index", if:"{{.IsIndexable}}"}
-					{do:"refresh-page"}
-				]}
-			] 
 		}
 
 		header: {
@@ -371,21 +338,6 @@
 				{do:"set-data", from-form:["data.stylesheet"]}
 				{do:"save"}
 				{do:"inline-save-button"}
-			]
-		}
-
-		sort-featured: {
-			roles: ["self"]
-			steps: [
-				{do:"sort", model:"Stream", keys:"_id", values:"rank"}
-				{do:"set-header", name:"Hx-Push-Url", value:"false"}
-			]
-		}
-
-		sort-children: {
-			roles: ["self"]
-			steps: [
-				{do:"sort", model:"Stream", keys:"_id", values:"rankAlt"}
 			]
 		}
 
