@@ -6,7 +6,6 @@
 {{- $showNews := eq "true" (.Data "show-news") -}}
 {{- $showShop := ne "" (.Data "shop-url") -}}
 {{- $hasBannerImage := ne "" .ImageURL -}}
-{{- $hasBannerColor := ne "" (.Data "color-banner") -}}
 {{- $circleCount := .Circles.Featured.Count -}}
 {{- $isPublic := .IsPublic -}}
 
@@ -36,10 +35,10 @@
 				</form>
 			</div>
 		</div>
-	{{- else if or $hasBannerImage $hasBannerColor -}}
+	{{- else if $hasBannerImage -}}
 		<div id="profile-banner" class="pos-relative">
 			<img src="{{.ImageURL}}" alt="" class="width-100%">
-			<!-- The banner image is removed only from Edit Profile -->
+			<!-- The banner image is changed or removed in Settings, on the Images tab -->
 		</div>
 	{{- end -}}
 
