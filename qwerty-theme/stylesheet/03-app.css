@@ -160,6 +160,17 @@
 	+ .qwerty-note {
 		margin-top: calc(var(--rhythm) * 2);
 	}
+
+	button:not([role="tab"]), .button,
+	#menu-bar button, #menu-bar .button,
+	.text-xs button, .text-xs .button,
+	.text-sm button, .text-sm .button, .link:has(i:only-child):not(tr) {
+		background-color: var(--body-background);
+
+		&:hover {
+			background-color: color-mix(in srgb, var(--body-background), black 10%);
+		}
+	}
 }
 
 .app #profile-settings, .app .app-content {

@@ -65,7 +65,7 @@
 					{{- if $filter.IsZero -}}
 						<button hx-get="/@me/newsfeed/filter?folderId={{$folderID}}" class="icon button turboclick">{{icon "filter"}}</button>
 					{{- else -}}
-						<button hx-get="/@me/newsfeed/filter?folderId={{$folderID}}&followingId={{$followingID}}" class="selected ellipsis turboclick" style="max-width:160px;">{{icon "filter"}}<span class="mobile-hide"> {{$filter.Label}}</span></button>
+						<button hx-get="/@me/newsfeed/filter?folderId={{$folderID}}&followingId={{$followingID}}" class="icon primary turboclick">{{icon "filter"}}</button>
 					{{- end -}}
 					<button hx-get="/@me/newsfeed/folder-edit?folderId={{$folderID}}" class="icon button turboclick">{{icon "settings"}}</button>
 				{{- end -}}
