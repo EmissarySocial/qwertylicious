@@ -21,6 +21,20 @@
 	border-radius: calc(var(--border-radius) * 0.75);
 }
 
+/****************************************** 
+ * DRAG AND DROP
+ ******************************************/
+
+.draggable {
+
+	cursor: grab;
+}
+
+.draggable-whisper {
+	cursor: grabbing;
+	opacity:0.1;
+}
+
 /* Modals */
 
 #modal-window {
@@ -59,36 +73,75 @@
 
 /* Tables */
 
-/** TABLES **********************/
 
 table.table {
 	width: 100%;
-	border-bottom: solid 1px var(--input-border);
+	border-bottom: unset;
 	border-spacing: 0px;
-	margin-bottom: 30px;
+	margin-bottom: unset;
+
+	& + * {
+		margin-top: calc(var(--rhythm) * 1.5);
+	}
 }
 
 table.table td {
-  border-top: solid 1px var(--input-border);
+  border-top: unset;
+
 }
 
-table.table tr[role=link]:hover td,
-table.table tr[role=link]:focus td,
-table.table tr[role=button]:hover td,
-table.table tr[role=button]:focus td,
-table.table tr.clickable:hover td,
-table.table tr.clickable:focus td {
+table.table tr[role=link],
+table.table tr[role=button],
+table.table tr.clickable,
+table.table tr.link {
+	background-color:var(--input-background);
+}
+
+table.table tr[role=link]:hover,
+table.table tr[role=link]:focus,
+table.table tr[role=button]:hover,
+table.table tr[role=button]:focus,
+table.table tr.clickable:hover,
+table.table tr.clickable:focus {
 	background-color:var(--page-background);
+}
+
+table.table tr {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--border-radius);
+
+	& + tr {
+		margin-top: calc(var(--rhythm) * 0.5);
+	}
+
+	td {
+		padding: calc(var(--rhythm) * 2);
+		vertical-align: center;
+	}
 }
 
 /** DIV "TABLES" ****************/
 
 div.table {
+	overflow: hidden;
 	border-bottom: unset;
+
+	& + .table {
+		margin-top: var(--rhythm);
+	}
 }
 
 div.table > * {
+	vertical-align: center;
+	align-items: center;
+	border-radius: calc(var(--border-radius) * 0.5);
 	border-top: unset;
+	padding: calc(var(--rhythm) * 1.5);
+
+	& + * {
+		margin-top: var(--rhythm);
+	}
 }
 
 div.table > [role=link]:hover,
