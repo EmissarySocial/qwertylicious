@@ -2,7 +2,7 @@
 {{- $folder := $folders.Selected -}}
 {{- $folderID := $folder.FolderID.Hex -}}
 
-{{- $filter := .FilteredByFollowing -}}
+{{- $filter := .FollowingFilter -}}
 {{- $followingID := .QueryParam "origin.followingId" -}}
 
 {{- template "newsfeed-sidebar" . -}}
