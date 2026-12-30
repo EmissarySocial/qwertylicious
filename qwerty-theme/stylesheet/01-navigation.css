@@ -148,7 +148,7 @@ nav {
 		}
 	}
 
-	nav.collapsed {
+	nav.minimal {
 	min-width: 0;
 
 	.nav-item {

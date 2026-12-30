@@ -52,7 +52,7 @@
 	white-space: nowrap;
 	overflow-x: auto;
 
-	a:not(.dropdown-item), .turboclick, [tabindex] {
+	a:not(.dropdown-item), .turboclick:not(.dropdown-item), [tabindex] {
 		padding: 12px 16px;
 		border-radius: calc(var(--border-radius) * 4);
 		box-shadow: var(--shadow-sm);

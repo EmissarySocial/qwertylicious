@@ -5,10 +5,10 @@
 button:not([role="tab"]), .button,
 #menu-bar button, #menu-bar .button,
 .text-xs button, .text-xs .button,
-.text-sm button, .text-sm .button, .link:has(i:only-child) {
+.text-sm button, .text-sm .button, .link:has(i:only-child):not(tr) {
 	margin-right: unset;
 	padding: calc(var(--rhythm) * 1.25) calc(var(--rhythm) * 1.625);
-	border-radius: calc(var(--rhythm) * 4);
+	border-radius: calc(var(--rhythm) * 4) !important;
 	background-color: var(--button-background);
 	color: var(--button-color);
 
@@ -107,21 +107,8 @@ button:not([role="tab"]), .button,
 		border-radius: calc(var(--rhythm) * 4);
 	}
 
-	&.text-red {
+	&.text-red,  &.warning {
 		background-color: var(--red60);
-
-		i {
-			color: var(--button-primary-color);
-		}
-
-		&:hover, &:focus {
-			background-color: var(--red70);
-			color: var(--button-primary-color);
-		}
-	}
-
-	&.warning {
-		background-color: var(--red70);
 		color: var(--button-primary-color);
 
 		i {
@@ -130,7 +117,6 @@ button:not([role="tab"]), .button,
 
 		&:hover, &:focus {
 			background-color: var(--red70);
-			color: var(--button-primary-color);
 		}
 	}
 
@@ -303,14 +289,23 @@ select,
  ******************************************/
 
 .checkbutton {
+	margin: unset;
 	background-color: var(--input-background);
-	border: solid 1px var(--input-background);
+	border: solid 1px var(--page-border);
 	border-radius: var(--border-radius);
 
 	&:hover {
-		background-color: var(--input-background);
+		background-color: var(--page-background);
 		border: solid 1px var(--input-border);
 	}
+
+	& + .checkbutton {
+		margin-top: var(--rhythm);
+	}
+}
+
+.checkbutton:has(input[type="checkbox"]:checked) {
+	border: solid 1px var(--blue50);
 }
 
 /******************************************
@@ -321,13 +316,17 @@ select,
 	border: solid 1px var(--input-border);
 	background-color: var(--input-background);
 	border-radius: var(--border-radius);
+
+	& + .radiobutton {
+		margin-top: var(--rhythm);
+	}
 }
 
 /* The selected button's border reads 2px, but stays 1px wide: the second pixel is an inset shadow, which
    takes no space, so selecting never resizes the button. currentColor follows the global theme's blue. */
 .radiobutton:has(input[type="radio"]:checked) {
+	border: solid 1px var(--blue50);
 	border-width: 1px;
-	box-shadow: inset 0 0 0 1px currentColor;
 }
 
 /* The pencil that .hover-show reveals on an item card (Article layouts, gallery tiles, Notes): a

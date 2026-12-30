@@ -470,23 +470,16 @@
 	width: 100%;
 	border-collapse: collapse;
 
+	tr {
+		display: block;
+		overflow: hidden;
+		border-radius: var(--border-radius);
+		margin-bottom: calc(var(--rhythm) * 0.5);
+	}
+
 	td {
-		padding: var(--rhythm) calc(var(--rhythm) * 1.5) var(--rhythm) 0;
-		border-top: solid 1px var(--page-border);
+		padding: calc(var(--rhythm) * 1.5);
 		vertical-align: middle;
-	}
-
-	td:last-child {
-		padding-right: 0;
-	}
-
-	tr:first-child td {
-		border-top: none;
-	}
-
-	/* The next-page sentinel keeps a cell's height, so it has a box to scroll into view, but draws no rule */
-	tr.qwerty-podcast-more td {
-		border-top: none;
 	}
 }
 
@@ -518,7 +511,7 @@
 	cursor: pointer;
 
 	&:hover td {
-		background-color: color-mix(in srgb, var(--page-border) 40%, var(--page-background));
+		background-color: var(--page-background);
 	}
 
 	.playing-show {
