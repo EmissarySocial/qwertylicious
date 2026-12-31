@@ -9,7 +9,7 @@
 
 	{{- if $timeline.IsLength $maxRows -}}
 		<div 
-			hx-get="/@me/newsfeed/browse-timeline-list?url={{$url}}&context={{$context}}&after={{$timeline.Last.Published.Unix}}" 
+			hx-get="/@me/newsfeed/browse-timeline-list?url={{$url | urlquery}}&context={{$context}}&after={{$timeline.Last.Published.Unix}}" 
 			hx-trigger="intersect once"
 			hx-target="#timeline_ShowMore" 
 			hx-swap="outerHTML" 
@@ -23,7 +23,7 @@
 
 		{{- /* D2 placeholder: hidden by the viewer's rules; select to open its tree revealed */ -}}
 		<div class="card text-sm padding-xs margin-bottom-sm" role="button"
-			hx-get="/@me/newsfeed/browse-tree?url={{$document.ID}}&reveal=true">
+			hx-get="/@me/newsfeed/browse-tree?url={{$document.ID | urlquery}}&reveal=true">
 			{{- template "hidden-placeholder" $document -}}
 		</div>
 

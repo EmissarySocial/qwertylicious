@@ -602,7 +602,7 @@
 		reply:{
 			roles:["self"]
 			steps:[
-				{do:"set-args", postTo:"/@me/newsfeed/reply?url={{.Permalink}}"}
+				{do:"set-args", postTo:"/@me/newsfeed/reply?url={{.Permalink | urlquery}}"}
 				{do:"add-stream", 
 					style:"inline", 
 					roles:"outbox-reply", 
@@ -610,7 +610,7 @@
 					with-data:{
 						inReplyTo:"{{.Permalink}}"
 					},
-					redirect-to:"/@me/newsfeed/browse-tree?url={{.Permalink}}"
+					redirect-to:"/@me/newsfeed/browse-tree?url={{.Permalink | urlquery}}"
 				}
 			]
 		}
